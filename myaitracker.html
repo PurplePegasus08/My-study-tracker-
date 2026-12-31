@@ -1,0 +1,2024 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Engineering Roadmap — Complete L0–L15 Study Book Tracker</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      color-scheme: light;
+      --paper-bg: #f4f5f7;
+      --page-bg: #ffffff;
+      --linen-bg: #eef0f3;
+      --rule-color: #d5dae2;
+      --ink-color: #16181d;
+      --sepia-color: #4b5260;
+      --sage-color: #2f6f54;
+      --sage-text: #265c45;
+      --terra-color: #a14b32;
+      --check-border: #68707d;
+      --check-mark: #ffffff;
+      --scroll-thumb: #b9c0cc;
+    }
+
+    html.night-paper {
+      color-scheme: dark;
+      --paper-bg: #0f1115;
+      --page-bg: #171a21;
+      --linen-bg: #1f232c;
+      --rule-color: #2e3440;
+      --ink-color: #f1f3f7;
+      --sepia-color: #a7b0c0;
+      --sage-color: #4ea37e;
+      --sage-text: #7cc9a7;
+      --terra-color: #e07a5f;
+      --check-border: #8a94a6;
+      --check-mark: #0f1115;
+      --scroll-thumb: #3c4352;
+    }
+
+    html,
+    body {
+      background-color: var(--paper-bg);
+      color: var(--ink-color);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      transition: background-color 180ms ease, color 180ms ease;
+    }
+
+    /* Calm study-book parchment & sepia night tokens */
+    .bg-parchment { background-color: var(--paper-bg); }
+    .bg-page      { background-color: var(--page-bg); }
+    .bg-linen     { background-color: var(--linen-bg); }
+    .border-rule  { border-color: var(--rule-color); }
+    .text-ink     { color: var(--ink-color); }
+    .text-sepia   { color: var(--sepia-color); }
+    .bg-sage      { background-color: var(--sage-color); }
+    .text-sage    { color: var(--sage-text); }
+    .border-sage  { border-color: var(--sage-color); }
+    .text-terracotta { color: var(--terra-color); }
+    .bg-terracotta { background-color: var(--terra-color); }
+    .border-terracotta { border-color: var(--terra-color); }
+
+    .hover\:bg-linen:hover { background-color: var(--linen-bg); filter: brightness(0.97); }
+    html.night-paper .hover\:bg-linen:hover { filter: brightness(1.12); }
+    .hover\:border-sage:hover,
+    .hover\:border-terracotta:hover { border-color: var(--sage-color); }
+
+    .study-check {
+      appearance: none;
+      -webkit-appearance: none;
+      width: 1.125rem;
+      height: 1.125rem;
+      min-width: 1.125rem;
+      border: 1.5px solid var(--check-border);
+      border-radius: 0.25rem;
+      background-color: transparent;
+      cursor: pointer;
+      display: inline-grid;
+      place-content: center;
+      transition: background-color 140ms ease, border-color 140ms ease;
+    }
+
+    .study-check:hover {
+      border-color: var(--sage-color);
+    }
+
+    .study-check:checked {
+      background-color: var(--sage-color);
+      border-color: var(--sage-color);
+    }
+
+    .study-check:checked::before {
+      content: "";
+      width: 0.65rem;
+      height: 0.65rem;
+      clip-path: polygon(14% 44%, 0 65%, 50% 100%, 100% 16%, 80% 0%, 43% 62%);
+      background-color: var(--check-mark);
+    }
+
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: var(--scroll-thumb);
+      border-radius: 9999px;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Top Study Header -->
+  <header class="sticky top-0 z-30 border-b border-rule bg-parchment/95 backdrop-blur-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+      <!-- Left: Index toggle + Title -->
+      <div class="flex items-center gap-3 min-w-0">
+        <button
+          id="toggleIndexBtn"
+          type="button"
+          class="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg border border-rule bg-page text-sm font-medium hover:border-sage transition"
+          aria-label="Toggle chapter index"
+        >
+          <span class="font-mono text-xs">≡</span>
+          <span class="hidden sm:inline">Chapters</span>
+        </button>
+        <div class="min-w-0">
+          <p class="text-[11px] font-mono uppercase tracking-wider text-sepia truncate">
+            AI Engineering Roadmap by CampusX · L0–L15
+          </p>
+          <h1 class="font-serif text-lg sm:text-xl font-medium leading-tight truncate">
+            Study Book Progress Tracker
+          </h1>
+        </div>
+      </div>
+
+      <!-- Center: Overall Progress Bar -->
+      <div class="flex items-center gap-3 order-3 w-full md:order-2 md:w-auto md:min-w-[260px]">
+        <div class="flex-1">
+          <div class="flex items-baseline justify-between text-xs mb-1">
+            <span class="text-sepia font-medium">Overall Covered</span>
+            <span id="overallProgressText" class="font-mono font-medium">0 / 0 (0%)</span>
+          </div>
+          <div class="h-2 w-full rounded-full bg-linen border border-rule/70 overflow-hidden">
+            <div id="overallProgressFill" class="h-full bg-sage rounded-full transition-all duration-300" style="width:0%"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: Backup menu -->
+      <div class="flex items-center gap-2 order-2 md:order-3">
+        <button
+          id="nightPaperBtn"
+          type="button"
+          class="px-3 py-1.5 rounded-lg border border-rule bg-page text-xs font-medium hover:border-sage transition"
+          aria-label="Toggle theme"
+        >
+          <span id="nightPaperLabel">Dark Mode</span>
+        </button>
+        <div class="relative">
+          <button
+            id="backupMenuBtn"
+            type="button"
+            class="px-3 py-1.5 rounded-lg border border-rule bg-page text-xs font-medium hover:border-sage transition"
+          >
+            Backup ▾
+          </button>
+          <div
+            id="backupMenuDropdown"
+            class="hidden absolute right-0 mt-1.5 w-48 rounded-xl border border-rule bg-page shadow-lg p-1.5 z-40 text-xs"
+          >
+            <button id="exportJsonBtn" type="button" class="w-full text-left px-3 py-2 rounded-lg hover:bg-linen transition">
+              Export JSON backup
+            </button>
+            <label class="block w-full text-left px-3 py-2 rounded-lg hover:bg-linen transition cursor-pointer">
+              Import JSON backup
+              <input id="importJsonInput" type="file" accept="application/json" class="hidden" />
+            </label>
+            <div class="my-1 border-t border-rule"></div>
+            <button id="resetAllBtn" type="button" class="w-full text-left px-3 py-2 rounded-lg text-terracotta hover:bg-linen transition">
+              Reset all progress…
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Inline status / confirm banner -->
+    <div id="statusBanner" class="hidden border-t border-rule bg-linen">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 py-2 flex items-center justify-between gap-4 text-xs">
+        <span id="statusBannerText"></span>
+        <div class="flex items-center gap-2 shrink-0">
+          <button id="confirmResetBtn" type="button" class="hidden px-2.5 py-1 rounded-md bg-terracotta text-page font-medium">
+            Confirm Reset
+          </button>
+          <button id="dismissBannerBtn" type="button" class="px-2 py-1 rounded-md text-sepia hover:text-ink">
+            Dismiss
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Study Book Layout -->
+  <div class="flex-1 max-w-7xl w-full mx-auto flex relative">
+    <div id="sidebarBackdrop" class="fixed inset-0 bg-parchment/70 z-30 hidden lg:hidden"></div>
+
+    <!-- Collapsible Left Chapter Index (L0-L15) -->
+    <aside
+      id="chapterSidebar"
+      class="fixed lg:sticky top-[61px] lg:top-[65px] left-0 z-30 h-[calc(100vh-61px)] lg:h-[calc(100vh-65px)] w-72 shrink-0 overflow-y-auto bg-linen border-r border-rule transition-transform duration-200 -translate-x-full lg:translate-x-0"
+    >
+      <div class="p-3.5">
+        <div class="flex items-center justify-between mb-2.5 px-1">
+          <h2 class="font-serif text-base font-medium">Chapters</h2>
+          <span class="font-mono text-[11px] text-sepia">L0–L15</span>
+        </div>
+        <nav id="chapterNavList" class="space-y-1 text-xs"></nav>
+      </div>
+    </aside>
+
+    <!-- Main Reading Pane -->
+    <main class="flex-1 min-w-0 px-4 sm:px-8 lg:px-10 py-6 sm:py-8">
+      <div class="max-w-4xl mx-auto">
+
+        <!-- Top Prev / Next + Search & Filter Bar -->
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-6">
+          <div class="flex items-center gap-2">
+            <button id="prevLevelTopBtn" type="button" class="px-3 py-1.5 rounded-lg border border-rule bg-page text-xs font-medium hover:border-sage disabled:opacity-40 transition">
+              ← Previous Level
+            </button>
+            <button id="nextLevelTopBtn" type="button" class="px-3 py-1.5 rounded-lg border border-rule bg-page text-xs font-medium hover:border-sage disabled:opacity-40 transition">
+              Next Level →
+            </button>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2 flex-1 sm:flex-initial justify-end">
+            <input
+              id="searchInput"
+              type="search"
+              placeholder="Search topics, modules, notes…"
+              class="w-full sm:w-56 px-3 py-1.5 rounded-lg border border-rule bg-page text-xs text-ink placeholder:text-sepia focus:outline-none focus:border-sage"
+            />
+            <div role="group" aria-label="Coverage filter" class="inline-flex rounded-lg border border-rule bg-linen p-0.5 text-xs">
+              <button data-filter="all" class="filter-btn px-2.5 py-1 rounded-md font-medium transition">All</button>
+              <button data-filter="uncovered" class="filter-btn px-2.5 py-1 rounded-md font-medium transition">Uncovered</button>
+              <button data-filter="covered" class="filter-btn px-2.5 py-1 rounded-md font-medium transition">Covered</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Raised Cream Book Page -->
+        <article id="levelReadingPane" class="rounded-2xl bg-page border border-rule p-5 sm:p-8 lg:p-10 shadow-sm"></article>
+
+        <!-- Bottom Prev / Next Level Navigation -->
+        <div class="flex items-center justify-between gap-3 mt-6">
+          <button id="prevLevelBottomBtn" type="button" class="px-4 py-2 rounded-xl border border-rule bg-page text-xs sm:text-sm font-medium hover:border-sage disabled:opacity-40 transition">
+            ← Previous Level
+          </button>
+          <span id="levelFooterCounter" class="font-mono text-xs text-sepia"></span>
+          <button id="nextLevelBottomBtn" type="button" class="px-4 py-2 rounded-xl border border-rule bg-page text-xs sm:text-sm font-medium hover:border-sage disabled:opacity-40 transition">
+            Next Level →
+          </button>
+        </div>
+
+      </div>
+    </main>
+  </div>
+
+  <script>
+    /**
+     * Complete AI Engineering Roadmap by CampusX (L0 through L15)
+     * Extracted from https://ai-engineer-roadmap-2026.vercel.app/level/0/ .. /level/15/
+     */
+    const ROADMAP_DATA = [
+      {
+        level: 0,
+        code: "L0",
+        title: "Software Engineering Fundamentals",
+        phase: "Phase 1 · Foundations",
+        summary: "Become comfortable building, debugging, and deploying real software before adding LLMs. This is the engineering foundation for everything that follows.",
+        interviewWeight: "9/10",
+        onTheJobWeight: "10/10",
+        sessionsLabel: "22 of 286 sessions (8%)",
+        cumulativeLabel: "22 of 286 sessions (8%)",
+        assumes: "Nothing — this is the start",
+        courses: [
+          "Python On CampusX One",
+          "Git & GitHub On CampusX One",
+          "SQL On CampusX One",
+          "Docker On CampusX One",
+          "Advanced FastAPI On CampusX One",
+          "Flask On CampusX One",
+          "Agentic Coding using Claude Code YouTube playlist"
+        ],
+        modules: [
+          {
+            code: "M0.1",
+            num: "01",
+            title: "Python for AI Engineering",
+            sessions: 4,
+            topics: [
+              { title: "Clean, idiomatic Python", desc: "Write clean, idiomatic Python using functions, classes, modules, comprehensions, exceptions, and common standard-library utilities." },
+              { title: "Core data structures", desc: "Reason confidently about core data structures: lists, tuples, sets, dictionaries, iterators, generators, and when to use each." },
+              { title: "Type hints & typed models", desc: "Use type hints, dataclass/Pydantic-style models, and static analysis to make interfaces explicit and catch mistakes earlier." },
+              { title: "Mutability, scope & failure modes", desc: "Understand mutability, references, scope, exceptions, context managers, and common Python failure modes." },
+              { title: "Files, paths, env vars & serialization", desc: "Work with files, paths, environment variables, JSON, CSV, and basic serialization." },
+              { title: "Sync vs async execution", desc: "Understand synchronous vs asynchronous execution; use async / await to perform concurrent network/API calls without blocking." },
+              { title: "Environments & dependencies with uv", desc: "Manage virtual environments and dependencies with uv; understand pyproject.toml, dependency locking, and reproducible environments." },
+              { title: "Modules & packages", desc: "Structure larger programs into modules and packages instead of writing everything in one script." },
+              { title: "Unit tests and debugging", desc: "Write basic unit tests with pytest and learn to debug using stack traces, logs, and breakpoints." }
+            ],
+            outcome: "Build a small multi-file Python application that is typed, tested, dependency-managed, and capable of making concurrent external API calls."
+          },
+          {
+            code: "M0.2",
+            num: "02",
+            title: "The Web: HTTP, REST & JSON",
+            sessions: 3,
+            topics: [
+              { title: "The HTTP request/response cycle", desc: "Understand the full HTTP request/response cycle: URL, method, headers, body, server processing, response, and status code." },
+              { title: "Methods & idempotency", desc: "Work with common methods such as GET, POST, PUT/PATCH, and DELETE, and understand idempotency at a practical level." },
+              { title: "Status codes", desc: "Understand important status-code families and common codes such as 200, 201, 400, 401, 403, 404, 409, 429, and 500." },
+              { title: "Headers, params, bodies & cookies", desc: "Understand headers, query parameters, path parameters, request bodies, content types, and cookies at a practical level." },
+              { title: "Working with JSON", desc: "Produce, parse, validate, and manipulate JSON confidently." },
+              { title: "RESTful resource design", desc: "Understand RESTful resource design and design clean endpoints for a simple application." },
+              { title: "Authentication basics", desc: "Understand authentication basics: API keys, bearer tokens, authorization headers, and why secrets should not be embedded in URLs or client code." },
+              { title: "Inspecting APIs with curl & Postman", desc: "Use tools such as curl, Postman/Bruno, or Python HTTP clients to inspect and debug APIs." }
+            ],
+            outcome: "Read unfamiliar API documentation, construct requests manually, interpret responses, and design a sensible REST API."
+          },
+          {
+            code: "M0.3",
+            num: "03",
+            title: "Building APIs with FastAPI",
+            sessions: 3,
+            topics: [
+              { title: "Routes, parameters & response models", desc: "Build a FastAPI application with routes, path/query parameters, request bodies, and response models." },
+              { title: "Validation with Pydantic", desc: "Use Pydantic models for validation, serialization, typed inputs, and typed outputs." },
+              { title: "Dependency injection", desc: "Understand dependency injection at a practical level for reusable application dependencies." },
+              { title: "Status codes & error responses", desc: "Return appropriate HTTP status codes and design consistent error responses." },
+              { title: "Clean exception handling", desc: "Handle exceptions cleanly instead of leaking raw stack traces to clients." },
+              { title: "Generated OpenAPI docs", desc: "Use FastAPI's automatically generated OpenAPI/Swagger documentation and understand how API schemas are derived." },
+              { title: "Sync vs async endpoints", desc: "Write synchronous and asynchronous endpoints and understand when each is appropriate." },
+              { title: "Calling external services without blocking", desc: "Call external HTTP services from async endpoints without blocking the server." },
+              { title: "Startup, config & middleware", desc: "Understand application startup/shutdown, configuration through environment variables, and basic middleware concepts." },
+              { title: "Testing endpoints", desc: "Test endpoints using pytest and FastAPI's test client." }
+            ],
+            outcome: "Build a documented, validated, testable API that communicates with at least one external service."
+          },
+          {
+            code: "M0.4",
+            num: "04",
+            title: "Data & Persistence Basics",
+            sessions: 2,
+            topics: [
+              { title: "Relational data modeling", desc: "Understand relational data modeling: tables, rows, columns, primary keys, foreign keys, relationships, and basic normalization." },
+              { title: "SQL with PostgreSQL", desc: "Use PostgreSQL and write SQL for SELECT, INSERT, UPDATE, DELETE, filtering, sorting, grouping, joins, and basic aggregations." },
+              { title: "Indexes & query performance", desc: "Understand indexes conceptually and why query design affects performance." },
+              { title: "Connecting a database to the app", desc: "Connect PostgreSQL to a Python/FastAPI application using a database driver or ORM." },
+              { title: "Credentials outside source code", desc: "Keep database credentials outside source code and manage configuration through environment variables." }
+            ],
+            outcome: "Build an API whose data survives application restarts and supports real CRUD operations backed by PostgreSQL."
+          },
+          {
+            code: "M0.5",
+            num: "05",
+            title: "Git & Collaboration",
+            sessions: 2,
+            topics: [
+              { title: "Repos, commits, branches & remotes", desc: "Understand repositories, commits, branches, remotes, diffs, and the staging area." },
+              { title: "The branch → PR → merge workflow", desc: "Follow a practical workflow: branch → make changes → commit → push → pull request → review → merge." },
+              { title: "Commit messages & history", desc: "Write useful commit messages and inspect history using Git tools." },
+              { title: "Resolving merge conflicts", desc: "Resolve merge conflicts confidently rather than avoiding them." },
+              { title: "Keeping secrets out with .gitignore", desc: "Understand .gitignore and prevent secrets, virtual environments, generated files, and local configuration from entering the repository." },
+              { title: "Writing a README", desc: "Write a README that explains what the project does, how to install it, configure it, run it, test it, and call its API." },
+              { title: "Code review & protected branches", desc: "Understand basic collaboration concepts such as code review, pull requests, and protected main branches." }
+            ],
+            outcome: "Hand another developer your repository and have them understand, run, and contribute to it without needing you beside them."
+          },
+          {
+            code: "M0.6",
+            num: "06",
+            title: "AI-Assisted Software Development",
+            sessions: 5,
+            mentalModel: "AI coding proficiency does not replace software engineering fundamentals. It multiplies them.",
+            tryIt: "Build a small multi-file application with a coding agent — spec it, plan it, add one command or Skill, one subagent, one MCP integration, and one hook, then review every diff, run the tests, and fix at least one thing the agent got wrong.",
+            topics: [
+              { title: "Autocomplete → assistants → agents", desc: "Understand the progression from autocomplete, to chat-based assistants, to coding agents that can read a repository, edit code, run commands, inspect the results, and iterate." },
+              { title: "AI-assisted engineering vs vibe coding", desc: "Distinguish AI-assisted engineering, where you direct and verify the work, from blind vibe coding, where you accept whatever is generated." },
+              { title: "Explore, implement & debug with an agent", desc: "Use a coding agent such as Claude Code to explore an unfamiliar repository, implement targeted changes, and debug existing code." },
+              { title: "The verification loop", desc: "Work the verification loop on every change: give context → generate → inspect the Git diff → test → debug → review → accept." },
+              { title: "Minimum useful context", desc: "Understand the finite context window and give the minimum useful context for a task instead of pointing the agent at the entire repository." },
+              { title: "CLAUDE.md as project memory", desc: "Keep architecture, conventions, project commands, and testing instructions in a project instruction file such as CLAUDE.md, separate from temporary task context." },
+              { title: "Spec-driven development & planning", desc: "Practice spec-driven development: write the requirement and the specification, then review a plan before the agent changes the repository." },
+              { title: "Slash commands & Skills", desc: "Turn prompts you retype into custom slash commands, and understand Skills as reusable capabilities with instructions, metadata, and examples that load only when needed." },
+              { title: "Skills worth building", desc: "Build skills for recurring work such as code review, test generation, documentation, refactoring, and repository-specific conventions." },
+              { title: "Delegating to subagents", desc: "Delegate specialized work to subagents such as a reviewer, tester, debugger, or researcher instead of forcing every responsibility into one context." },
+              { title: "External systems through MCP", desc: "Connect the agent to systems outside the repository through MCP (Model Context Protocol): databases, APIs, developer tools, and documentation." },
+              { title: "Hooks for deterministic checks", desc: "Use hooks to make formatting, linting, testing, and validation deterministic instead of asking a model to remember them." },
+              { title: "Plugins as capability bundles", desc: "Understand plugins as reusable bundles that package commands, skills, hooks, agents, and integrations together." },
+              { title: "Skills that transfer across agents", desc: "Understand that these skills transfer to any coding agent — Claude Code, Codex, Cursor, GitHub Copilot, Gemini CLI — because the durable parts are context, specifications, planning, delegation, automation, and verification." }
+            ],
+            outcome: "Use a coding agent as an engineering collaborator across exploration, implementation, debugging, refactoring, and testing, with planning and verification around every meaningful change."
+          },
+          {
+            code: "M0.7",
+            num: "07",
+            title: "Containers & Deployment",
+            sessions: 2,
+            topics: [
+              { title: "App vs environment vs machine", desc: "Understand the practical distinction between your application, its environment, and the machine running it." },
+              { title: "Containers & images", desc: "Understand containers and images conceptually and why Docker improves reproducibility." },
+              { title: "Writing and running a Dockerfile", desc: "Write a Dockerfile, build an image, run a container locally, expose ports, and pass environment variables safely." },
+              { title: "Layers, logs & startup failures", desc: "Understand image layers, .dockerignore, container logs, and common container startup failures." },
+              { title: "Containerizing a FastAPI app", desc: "Containerize a FastAPI application and connect it to its required configuration/services." },
+              { title: "Deploying to a public URL", desc: "Deploy a service to a cloud/platform provider and expose it through a publicly reachable URL." },
+              { title: "Production env vars & secrets", desc: "Configure production environment variables and secrets separately from local development." }
+            ],
+            outcome: "Take a service that works locally, containerize it, deploy it, and debug it when the production environment behaves differently."
+          },
+          {
+            code: "M0.8",
+            num: "08",
+            title: "Capstone: Ship a No-AI REST Service",
+            sessions: 1,
+            capstone: "Ship it · Level 0 capstone",
+            topics: [
+              { title: "The full no-AI stack", desc: "Build a complete application using Python + FastAPI + PostgreSQL + Git + Docker + deployment, with no LLM or AI dependency." },
+              { title: "Choosing a realistic domain", desc: "Design a small but realistic domain such as task management, bookmarks, expense tracking, inventory, notes, or support tickets." },
+              { title: "REST endpoints with persistent CRUD", desc: "Implement multiple REST endpoints with validated request/response schemas and persistent CRUD operations." },
+              { title: "An external API integration", desc: "Include at least one external API integration and use async execution where appropriate." },
+              { title: "Handling every failure path", desc: "Handle validation failures, missing resources, external-service errors, and unexpected server errors cleanly." },
+              { title: "Tests, config & logging", desc: "Add basic automated tests, configuration via environment variables, and useful application logging." },
+              { title: "Clean repo and README", desc: "Maintain the project in Git with a clean repository structure and a README containing setup and usage instructions." },
+              { title: "Docker packaging & deployment", desc: "Package the service with Docker and deploy it to a publicly reachable URL." },
+              { title: "Verifying the deployed API", desc: "Verify the deployed API using its OpenAPI docs, curl, or an API client." },
+              { title: "Coding agent during the build", desc: "Use a coding agent for meaningful parts of the build; \"no-AI\" means the deployed product needs no LLM, not that you code without AI tools." },
+              { title: "Diff review before accepting", desc: "Review every meaningful generated change through its Git diff before accepting it." },
+              { title: "Validating generated code", desc: "Validate generated code through tests, type checking, linting, logs, and manual API calls." },
+              { title: "Explain it without the agent", desc: "Explain the architecture and the important code paths yourself, without asking the coding agent." },
+              { title: "Document one AI failure", desc: "Document one case where the coding agent produced an incorrect, incomplete, insecure, over-engineered, or otherwise suboptimal solution." }
+            ],
+            outcome: "A real service that another person can clone, run, test, call over HTTP, and inspect without any AI component hiding weak software-engineering fundamentals."
+          }
+        ]
+      },
+      {
+        level: 1,
+        code: "L1",
+        title: "LLM 101",
+        phase: "Phase 1 · Foundations",
+        summary: "Build a strong mental model of how LLMs work, why they behave the way they do, and how to choose and use the right model for a task.",
+        interviewWeight: "8/10",
+        onTheJobWeight: "7/10",
+        sessionsLabel: "15 of 286 sessions (5%)",
+        cumulativeLabel: "37 of 286 sessions (13%)",
+        assumes: "None",
+        courses: ["LLM 101 (Coming soon on CampusX One)"],
+        modules: [
+          {
+            code: "M1.1", num: "01", title: "What an LLM Actually Is", sessions: 1,
+            tryIt: "Give the same prompt multiple times and observe variation; predict the next word/token in simple sentences before asking the model.",
+            topics: [
+              { title: "Next-token prediction", desc: "Understand what a Large Language Model actually does, with next-token prediction as the core idea and generation as a repeated predict → choose → append → repeat process." },
+              { title: "What an LLM is not", desc: "Understand what an LLM is not: a database, search engine, deterministic program, or repository of stored answers." },
+              { title: "Why one model does many tasks", desc: "Understand why the same underlying model can perform writing, summarization, translation, coding, question answering, and classification." },
+              { title: "Where capability comes from", desc: "Build intuition for how capability improves through better data, more compute, larger models, and better training." }
+            ],
+            outcome: "Explain an LLM simply: an LLM generates text by repeatedly predicting the most appropriate next token given the tokens it has already seen."
+          },
+          {
+            code: "M1.2", num: "02", title: "Tokenization", sessions: 1,
+            tryIt: "Compare token counts for an English paragraph, its Hindi translation, source code, and a list of numbers.",
+            topics: [
+              { title: "Characters, words & tokens", desc: "Distinguish characters, words, and tokens; understand token IDs, why LLMs operate on tokens, and why different tokenizers can split the same text differently." },
+              { title: "Tokenizing across languages & code", desc: "Explore tokenization of normal English, uncommon words, numbers, code, emojis, Hindi/Devanagari, and mixed Hindi-English text." },
+              { title: "Why tokens drive cost and latency", desc: "Connect tokenization to API pricing, context-window consumption, output length, latency, spelling difficulties, character-counting failures, and mathematical/numerical behavior." }
+            ],
+            outcome: "Explain why two texts with roughly the same number of words can have very different token counts and LLM costs."
+          },
+          {
+            code: "M1.3", num: "03", title: "Inside an LLM: Embeddings, Attention & Transformers", sessions: 3,
+            mentalModel: "Text → Tokens → Embeddings → Transformer layers + attention → Next-token probabilities",
+            tryIt: "Inspect an attention visualization for a sentence such as “The animal didn't cross the street because it was tired” and reason about what \"it\" should attend to.",
+            topics: [
+              { title: "From token IDs to embeddings", desc: "Understand how token IDs become embeddings, what vectors represent conceptually, and how representations change through transformer layers." },
+              { title: "What parameter counts mean", desc: "Understand what model parameters are and what sizes such as 8B, 70B, and 400B+ mean." },
+              { title: "Why bigger is not automatically better", desc: "Understand why more parameters can increase capacity, while larger does not automatically mean better." },
+              { title: "The intuition behind attention", desc: "Understand attention through the intuition: a token looks at other relevant tokens in the context to build a better representation of what it means." },
+              { title: "Queries, keys, values & causal attention", desc: "Build a high-level understanding of queries, keys, values, attention scores, transformer layers, and causal attention." },
+              { title: "Dense models", desc: "Understand a dense model, where every parameter takes part in producing every token." },
+              { title: "Mixture-of-Experts & routing", desc: "Understand a Mixture-of-Experts (MoE) model, where feed-forward layers are split into many experts and a router selects only a few per token." },
+              { title: "Total vs active parameters", desc: "Distinguish total parameters from active parameters and why MoE compute per token stays closer to a smaller model." },
+              { title: "What MoE changes in practice", desc: "Every expert still has to be held in memory, while compute spent per token stays lower." },
+              { title: "Reading MoE model cards", desc: "Read MoE descriptions on model cards such as \"8x7B\" or total vs active parameters." }
+            ],
+            outcome: "Explain conceptually what happens between a token entering the model and the model producing next-token probabilities."
+          },
+          {
+            code: "M1.4", num: "04", title: "How LLMs Learn", sessions: 2,
+            tryIt: "Compare a base model and an instruction-tuned model using identical prompts.",
+            topics: [
+              { title: "Pretraining & self-supervision", desc: "Understand pretraining, enormous text datasets, next-token prediction training signal, and self-supervised learning." },
+              { title: "What pretraining teaches", desc: "Grammar, facts, patterns, concepts, relationships, coding syntax, and problem-solving patterns." },
+              { title: "Memorization vs generalization", desc: "Explore memorization vs generalization and answering unseen questions." },
+              { title: "The post-training pipeline", desc: "Pretraining → Supervised Fine-Tuning → Preference / Reinforcement Training → Deployed Assistant." },
+              { title: "SFT, RLHF & preference optimization", desc: "Understand SFT, RLHF, RLAIF, preference optimization conceptually, and safety tuning." },
+              { title: "Why chat models behave as they do", desc: "Connect post-training to instruction following, tone, refusals, hedging, and clarification." }
+            ],
+            outcome: "Explain why a pretrained model may know a lot while still being a poor conversational assistant."
+          },
+          {
+            code: "M1.5", num: "05", title: "How LLM Inference Works", sessions: 1,
+            topics: [
+              { title: "What happens after you send a prompt", desc: "Prompt → process input → predict token → generate token → repeat." },
+              { title: "Prefill vs decode", desc: "Distinguish prefill (input/context processing) from decode (token-by-token generation)." },
+              { title: "Tokens, TTFT & total latency", desc: "Input tokens, output tokens, time to first token (TTFT), tokens per second, and total latency." },
+              { title: "KV caching", desc: "Avoid recomputing the entire conversation from scratch after every generated token." },
+              { title: "Why inference mechanics drive cost", desc: "Connect inference mechanics to latency, cost, long prompts, long outputs, and reasoning models." }
+            ],
+            outcome: "Explain why generating 2,000 output tokens usually takes much longer than generating 50 tokens even with the same input."
+          },
+          {
+            code: "M1.6", num: "06", title: "Sampling & Generation Parameters", sessions: 1,
+            tryIt: "Run the same prompt at several temperature settings and compare consistency, creativity, and correctness.",
+            topics: [
+              { title: "From probabilities to a chosen token", desc: "Start from next-token probability distribution and select which token is generated." },
+              { title: "Temperature, top-p, top-k & penalties", desc: "Greedy decoding, temperature, top-p, top-k, max output tokens, stop sequences, and penalties." },
+              { title: "Matching randomness to the task", desc: "Lower randomness for extraction/QA; higher for brainstorming and diverse alternatives." },
+              { title: "Differences across model APIs", desc: "Different APIs expose different controls; some reasoning models restrict sampling knobs." }
+            ],
+            outcome: "Choose sensible generation settings based on the task instead of changing temperature arbitrarily."
+          },
+          {
+            code: "M1.7", num: "07", title: "Reasoning Models & Test-Time Compute", sessions: 1,
+            tryIt: "Run the same problems through a fast general model and a reasoning model; compare accuracy, latency, and cost.",
+            topics: [
+              { title: "Why some models think longer", desc: "Compute spent before producing an answer." },
+              { title: "Test-time compute & thinking budgets", desc: "Reasoning effort, thinking budgets, and internal reasoning tokens." },
+              { title: "Where reasoning helps", desc: "Difficult math, complex coding, planning, multi-step logic, constraint-heavy tasks." },
+              { title: "Where reasoning is unnecessary", desc: "Sentiment classification, simple extraction, rewriting, straightforward summarization." },
+              { title: "The quality / cost / latency trade-off", desc: "More reasoning can improve quality while raising cost and latency." },
+              { title: "Prompting reasoning models", desc: "State goal, context, constraints, and acceptance criteria rather than relying only on 'think step by step'." }
+            ],
+            outcome: "Recognize when paying for extra reasoning compute is likely to be worthwhile."
+          },
+          {
+            code: "M1.8", num: "08", title: "The Context Window", sessions: 1,
+            tryIt: "Place an important fact near the beginning, middle, and end of a long document and compare retrieval performance.",
+            topics: [
+              { title: "What occupies the context window", desc: "System instructions, conversation history, user prompts, documents, examples, tool outputs, generated content." },
+              { title: "Context ≠ knowledge ≠ memory", desc: "Distinguish context window from model weights and persistent long-term memory." },
+              { title: "What goes wrong in long contexts", desc: "Truncation, attention degradation, lost-in-the-middle effects, and context dilution." },
+              { title: "Why a big window is not enough", desc: "Large context support does not guarantee uniform recall across every token." }
+            ],
+            outcome: "Decide whether a task needs a larger-context model or a better strategy for selecting what enters context."
+          },
+          {
+            code: "M1.9", num: "09", title: "LLM Capabilities & Failure Modes", sessions: 1,
+            tryIt: "Create 10 questions where the model knows, probably doesn't know, gets misled, or lacks info; observe confidence.",
+            topics: [
+              { title: "Common strengths", desc: "Summarization, transformation, extraction, classification, coding, translation, few-shot adaptation." },
+              { title: "Common failure modes", desc: "Hallucination, arithmetic mistakes, brittle reasoning, prompt sensitivity, nondeterminism." },
+              { title: "Why hallucination happens", desc: "Trained to generate likely continuations rather than independently verify truth." },
+              { title: "Asking \"how reliably?\" instead of \"can it?\"", desc: "Measure reliability under application conditions." }
+            ],
+            outcome: "Predict which tasks are naturally well suited to LLMs and which require additional safeguards."
+          },
+          {
+            code: "M1.10", num: "10", title: "Understanding the Model Landscape", sessions: 1,
+            topics: [
+              { title: "Closed and API models", desc: "Frontier capability vs privacy, vendor dependence, and control." },
+              { title: "Open-weight models", desc: "Self-hosting, customization, infrastructure, and operational complexity." },
+              { title: "Managed platforms & hosted open weights", desc: "AWS Bedrock, Google Vertex AI, Azure AI Foundry, and serverless inference providers." },
+              { title: "Other useful distinctions", desc: "Small vs large, dense vs MoE, reasoning vs non-reasoning, text-only vs multimodal." },
+              { title: "There is no universally best LLM", desc: "Workload determines the best model." },
+              { title: "Knowledge cutoffs", desc: "Newer information requires context, retrieval, or tools." },
+              { title: "Versions, snapshots & deprecations", desc: "Pin dated snapshots and re-test on changes." },
+              { title: "Open-weight licensing", desc: "Permissive, restricted-use, and non-commercial terms." }
+            ],
+            outcome: "Compare two models using meaningful architectural, capability, and deployment differences rather than relying purely on leaderboard rank."
+          },
+          {
+            code: "M1.11", num: "11", title: "Benchmarks & Leaderboards", sessions: 1,
+            tryIt: "Shortlist three models from a leaderboard, then compare published scores against ten of your own examples.",
+            topics: [
+              { title: "What a benchmark is", desc: "Fixed tasks and scoring method used to compare models." },
+              { title: "Benchmarks quoted on model cards", desc: "MMLU, GPQA, coding tests, and math tests." },
+              { title: "Kinds of leaderboard", desc: "Human-preference rankings (LMArena), capability/cost/latency dashboards, open-model leaderboards." },
+              { title: "Why rank does not transfer", desc: "Different prompts, tasks, and quality definitions." },
+              { title: "What inflates published scores", desc: "Data contamination, saturation, overfitting, favorable run configs." },
+              { title: "From leaderboard to shortlist", desc: "Narrow the field to a shortlist, then judge on your own examples." }
+            ],
+            outcome: "Read benchmark tables and leaderboards without being misled by them, and turn them into a shortlist rather than a decision."
+          },
+          {
+            code: "M1.12", num: "12", title: "Choosing the Right Model", sessions: 1,
+            topics: [
+              { title: "Eight dimensions for model choice", desc: "Capability, Quality, Latency, Cost, Context, Modalities, Privacy & deployment, Product features." },
+              { title: "Reading model cards & pricing pages", desc: "Critically read cards, benchmarks, pricing pages, context limits, and API docs." },
+              { title: "Why benchmarks alone are not enough", desc: "Empirical task testing matters more than scores alone." },
+              { title: "The selection workflow", desc: "Define task → Identify requirements → Shortlist models → Test on your own examples → Measure quality/latency/cost → Inspect failures → Choose." }
+            ],
+            outcome: "Select models based on application requirements and empirical performance rather than popularity or leaderboard position."
+          }
+        ]
+      },
+      {
+        level: 2,
+        code: "L2",
+        title: "Working with LLM APIs (Orchestration)",
+        phase: "Phase 1 · Foundations",
+        summary: "Turn individual LLM calls into reliable software workflows — messages, streaming, structured outputs, tools, multi-step orchestration, concurrency, failure handling, and observability.",
+        interviewWeight: "8/10",
+        onTheJobWeight: "10/10",
+        sessionsLabel: "19 of 286 sessions (7%)",
+        cumulativeLabel: "56 of 286 sessions (20%)",
+        assumes: "Level 1 · LLM 101",
+        courses: [
+          "GenAI using LangChain On CampusX One",
+          "GenAI using Ollama On CampusX One",
+          "GenAI using Gemini On CampusX One"
+        ],
+        modules: [
+          {
+            code: "M2.1", num: "01", title: "First API calls & conversation state", sessions: 2,
+            topics: [
+              { title: "Messages, roles & usage metadata", desc: "Call OpenAI/Anthropic SDKs; work with system/user/assistant roles, stop reasons, and usage metadata." },
+              { title: "APIs are stateless", desc: "Maintain conversation history explicitly." },
+              { title: "Application state vs model context", desc: "Distinguish app state from active context." },
+              { title: "Managing API keys safely", desc: "Use env vars, .env, or secret managers; never expose server keys in frontend code." },
+              { title: "Inspecting the full response object", desc: "Inspect tokens, metadata, and responses." }
+            ],
+            outcome: "Build stateless-safe API calls with explicit history management and usage inspection."
+          },
+          {
+            code: "M2.2", num: "02", title: "Streaming", sessions: 1,
+            topics: [
+              { title: "Rendering output incrementally", desc: "Stream partial responses to a terminal or UI." },
+              { title: "TTFT & perceived latency", desc: "Time to first token, generation speed, perceived and total latency." },
+              { title: "Accumulating and interrupting streams", desc: "Accumulate events and handle cancellations, network failures, and incomplete generations." }
+            ],
+            outcome: "Stream responses reliably while handling interruptions and partial state."
+          },
+          {
+            code: "M2.3", num: "03", title: "LangChain fundamentals", sessions: 2,
+            topics: [
+              { title: "Why orchestration libraries exist", desc: "Abstractions over raw provider SDKs." },
+              { title: "Models, templates & output parsers", desc: "Chat models, messages, prompt templates, output parsers, streaming." },
+              { title: "Working across providers", desc: "Multi-provider calls with awareness of underlying requests." },
+              { title: "Composing pipelines with runnables", desc: "Prompts, models, parsers, and runnables." },
+              { title: "Raw SDK vs LangChain", desc: "Convenience vs abstraction overhead." },
+              { title: "LangChain is a layer, not the model", desc: "Keep orchestration separate from model mechanics." }
+            ],
+            outcome: "Compare raw SDK calls and LangChain pipelines and compose multi-step runnables."
+          },
+          {
+            code: "M2.4", num: "04", title: "Structured outputs", sessions: 2,
+            topics: [
+              { title: "Schema-constrained generation", desc: "Avoid relying solely on 'please return JSON' prompting." },
+              { title: "Defining schemas", desc: "JSON Schema / Pydantic with required/optional fields, enums, lists, nested objects." },
+              { title: "Provider-native vs framework support", desc: "Native schemas and LangChain abstractions." },
+              { title: "Validating before use", desc: "Validate outputs before application logic." },
+              { title: "Syntactic validity vs semantic correctness", desc: "Valid JSON can still be wrong." },
+              { title: "Generate → validate → repair", desc: "Accept, retry, repair, or reject invalid outputs." }
+            ],
+            outcome: "Enforce and validate typed structured outputs with repair/retry loops."
+          },
+          {
+            code: "M2.5", num: "05", title: "Function / tool calling", sessions: 3,
+            topics: [
+              { title: "Who chooses and who executes", desc: "Model selects tool & args; application executes." },
+              { title: "Defining a tool", desc: "Names, descriptions, parameter schemas, types, required args." },
+              { title: "The full tool-calling loop", desc: "user → LLM → tool request → execute tool → return result → LLM → final answer." },
+              { title: "Tool-call IDs & returning results", desc: "Match tool-call IDs in conversation history." },
+              { title: "Provider APIs vs LangChain tools", desc: "Direct SDK tool calling and framework wrappers." },
+              { title: "Sequential, repeated & parallel calls", desc: "Handle multi-tool and dependent invocations." },
+              { title: "Tool failures & malformed arguments", desc: "Recover from bad arguments and tool errors." }
+            ],
+            outcome: "Implement end-to-end tool calling loops across SDKs and orchestration frameworks."
+          },
+          {
+            code: "M2.6", num: "06", title: "Designing good tools", sessions: 1,
+            topics: [
+              { title: "Names, descriptions & types", desc: "Clear schemas, minimal parameters, useful errors." },
+              { title: "Ambiguous & overlapping tools", desc: "Prevent misrouting between similar tools." },
+              { title: "Too many undifferentiated tools", desc: "Avoid tool bloat." },
+              { title: "Treating arguments as untrusted", desc: "Validate types, values, permissions, and destructive actions." },
+              { title: "Tool descriptions are context", desc: "Descriptions directly influence model decisions." }
+            ],
+            outcome: "Design safe, unambiguous, well-scoped tool interfaces."
+          },
+          {
+            code: "M2.7", num: "07", title: "Multi-step LLM workflows", sessions: 1,
+            topics: [
+              { title: "Beyond prompt → model → answer", desc: "Combine multiple LLM calls, tools, and app logic." },
+              { title: "Sequential, routed & fan-out patterns", desc: "Pipelines, routing, conditional branches, fan-out/fan-in." },
+              { title: "When to split a task", desc: "Avoid monolithic prompts." },
+              { title: "Building by hand, then composing", desc: "Manual control flow vs framework primitives." },
+              { title: "Workflows vs agents", desc: "Application-controlled workflows vs autonomous agents." }
+            ],
+            outcome: "Build deterministic multi-step workflows and distinguish them from agents."
+          },
+          {
+            code: "M2.8", num: "08", title: "Async, concurrency & batching", sessions: 1,
+            topics: [
+              { title: "When concurrency helps", desc: "I/O-bound LLM calls." },
+              { title: "Running requests concurrently", desc: "Parallel execution for independent requests." },
+              { title: "Bounded concurrency & rate limits", desc: "Semaphores/pools to avoid 429s." },
+              { title: "Async and batch execution", desc: "SDK and orchestration batching." },
+              { title: "The throughput / cost trade-off", desc: "Balance speed, rate limits, and spend." }
+            ],
+            outcome: "Execute bounded concurrent and batch LLM workloads safely."
+          },
+          {
+            code: "M2.9", num: "09", title: "Robustness: retries, timeouts & fallbacks", sessions: 2,
+            topics: [
+              { title: "Common API failures", desc: "Auth, 400, 429, 5xx, timeouts, context limits, malformed output." },
+              { title: "What to retry and what to fail fast", desc: "Retry transient errors; fail fast on auth/invalid requests." },
+              { title: "Backoff, jitter, timeouts & degradation", desc: "Exponential backoff, jitter, caps, graceful fallback." },
+              { title: "Model and provider fallbacks", desc: "Cross-model failover and quality trade-offs." },
+              { title: "Failures at the LLM and tool levels", desc: "Separate model and tool error handling." },
+              { title: "Where reliability logic belongs", desc: "SDK, orchestration layer, or app code." }
+            ],
+            outcome: "Build resilient API callers with timeouts, backoff/jitter, and provider fallbacks."
+          },
+          {
+            code: "M2.10", num: "10", title: "Cost, usage & observability", sessions: 1,
+            topics: [
+              { title: "What to record per request", desc: "Model, tokens, latency, retries, errors, tool calls, cost." },
+              { title: "Interactions as traces", desc: "Link multi-step calls into one trace." },
+              { title: "Finding the failing step", desc: "Pinpoint latency, token, or error bottlenecks." },
+              { title: "Tracing a full workflow", desc: "Callbacks and tracing across LangChain steps." },
+              { title: "Logging you can actually debug with", desc: "Structured logs beyond print()." }
+            ],
+            outcome: "Instrument every request and multi-step workflow with cost, token, and trace visibility."
+          },
+          {
+            code: "M2.11", num: "11", title: "Other orchestration frameworks", sessions: 2,
+            topics: [
+              { title: "LangChain is one approach among many", desc: "Understand ecosystem diversity." },
+              { title: "LlamaIndex", desc: "Data/retrieval-centric abstractions." },
+              { title: "Graph & state-machine orchestration", desc: "Branches, loops, persistent state." },
+              { title: "LangGraph", desc: "Graph-based stateful LLM workflows." },
+              { title: "DSPy", desc: "Declarative input/output programming." },
+              { title: "Comparing orchestration approaches", desc: "Speed, overhead, debugging, portability, control." },
+              { title: "Choosing one for your application", desc: "Match framework to workload." }
+            ],
+            outcome: "Select between raw SDKs, LangChain, LangGraph, LlamaIndex, DSPy, or custom code."
+          },
+          {
+            code: "M2.12", num: "12", title: "Capstone: streaming tool-using assistant", sessions: 1,
+            capstone: "Ship it · Level 2 capstone",
+            topics: [
+              { title: "A streaming assistant with real tools", desc: "Maintain history, system instructions, streaming, and 2–3 real tools/APIs." },
+              { title: "Sequential or parallel tool use", desc: "Validate all model-generated tool arguments." },
+              { title: "Structured outputs, retries & timeouts", desc: "Handle transient and tool/API errors gracefully." },
+              { title: "Recording usage, latency & cost", desc: "Inspectable token, latency, retry, and spend metrics." },
+              { title: "Building on LangChain, explaining the raw calls", desc: "Understand underlying tool-call mechanics." },
+              { title: "LLM + software + tools + reliability", desc: "Complete without RAG or autonomous agents." }
+            ],
+            outcome: "Ship a streaming, tool-using assistant with validation, retries, and cost/latency tracking."
+          }
+        ]
+      },
+      {
+        level: 3,
+        code: "L3",
+        title: "Prompt Engineering",
+        phase: "Phase 1 · Foundations",
+        summary: "Design instructions that make LLM behavior more reliable and predictable. Context engineering comes later.",
+        interviewWeight: "5/10",
+        onTheJobWeight: "8/10",
+        sessionsLabel: "11 of 286 sessions (4%)",
+        cumulativeLabel: "67 of 286 sessions (23%)",
+        assumes: "Level 2 · Working with LLM APIs (Orchestration)",
+        courses: ["Prompt Engineering On CampusX One"],
+        modules: [
+          { code: "M3.1", num: "01", title: "Anatomy of a prompt", sessions: 1, topics: [
+            { title: "The parts of a prompt", desc: "Instructions, context, input, constraints, examples, output requirements." },
+            { title: "Roles & instruction priority", desc: "System, user, and assistant role boundaries." },
+            { title: "Separating instructions from data", desc: "Isolate untrusted/external data from directives." }
+          ], outcome: "Structure prompts cleanly with explicit role and data separation." },
+          { code: "M3.2", num: "02", title: "Zero-shot & few-shot prompting", sessions: 2, topics: [
+            { title: "When examples are needed", desc: "Zero-shot vs few-shot trade-offs." },
+            { title: "Designing few-shot examples", desc: "Demonstrate behavior and formatting." },
+            { title: "Example quality, diversity & order", desc: "Mitigate ordering and coverage bias." },
+            { title: "Few-shot vs fine-tuning", desc: "When in-context examples are enough." }
+          ], outcome: "Select and curate few-shot examples deliberately." },
+          { code: "M3.3", num: "03", title: "Reasoning & decomposition", sessions: 1, topics: [
+            { title: "When to prompt for reasoning", desc: "Logic, planning, math, coding, constraints." },
+            { title: "When reasoning is unnecessary", desc: "Extraction, classification, rewriting." },
+            { title: "Decomposing complex tasks", desc: "Subproblems and intermediate steps." },
+            { title: "Prompting reasoning models", desc: "Goals and constraints over 'think step by step'." }
+          ], outcome: "Decompose tasks and adapt reasoning prompts to model families." },
+          { code: "M3.4", num: "04", title: "System prompt design", sessions: 2, topics: [
+            { title: "What belongs in a system prompt", desc: "Purpose, behavior, constraints, boundaries." },
+            { title: "Stable rules vs task instructions", desc: "Keep static policy separate from per-request inputs." },
+            { title: "Handling missing or out-of-scope input", desc: "Explicit fallback and refusal rules." },
+            { title: "Lightweight behavioural guardrails", desc: "Concise, enforceable rules." }
+          ], outcome: "Write maintainable system prompts with clear boundaries." },
+          { code: "M3.5", num: "05", title: "Controlling output", sessions: 1, topics: [
+            { title: "Controlling style, length & format", desc: "Headings, labels, tables, JSON." },
+            { title: "When prompting is not enough", desc: "Use Level 2 schema enforcement when required." },
+            { title: "Semantic instruction vs format enforcement", desc: "Separate content rules from syntax." }
+          ], outcome: "Combine prompt formatting with programmatic schema validation." },
+          { code: "M3.6", num: "06", title: "Prompt reliability & debugging", sessions: 2, topics: [
+            { title: "Diagnosing prompt failures", desc: "Ambiguity, conflicts, missing context." },
+            { title: "Building a small test set", desc: "Normal, edge, and failure cases." },
+            { title: "Comparing versions on the same examples", desc: "Avoid anecdotal single-prompt edits." },
+            { title: "Reducing variance & regressions", desc: "Systematic iteration." }
+          ], outcome: "Debug prompt regressions using fixed test sets." },
+          { code: "M3.7", num: "07", title: "Prompt versioning, cost & caching", sessions: 1, topics: [
+            { title: "Versioning prompts like code", desc: "Track prompt + model pairs." },
+            { title: "Comparing on quality, latency & cost", desc: "Multi-metric prompt comparisons." },
+            { title: "Trimming unnecessary context", desc: "Remove redundant instructions." },
+            { title: "Prompt caching & reusable prefixes", desc: "Structure static prefixes for cache hits." }
+          ], outcome: "Version prompts and optimize token cost via caching." },
+          { code: "M3.8", num: "08", title: "Prompt injection basics", sessions: 1, topics: [
+            { title: "What prompt injection is", desc: "Untrusted external/user text." },
+            { title: "Recognising override attempts", desc: "Instruction hijacking and exfiltration." },
+            { title: "Wording is not a security boundary", desc: "Enforce permissions in code." },
+            { title: "Deeper defences come later", desc: "Deferred to Level 8." }
+          ], outcome: "Identify basic prompt injections and keep authorization outside prompts." },
+          { code: "M3.9", num: "09", title: "Optimize a Real Prompt", sessions: 0, capstone: "Ship it · Level 3 capstone", topics: [
+            { title: "Choosing a realistic task", desc: "Classification, extraction, support QA, or assistant." },
+            { title: "A test set and competing prompt versions", desc: "Compare correctness, instruction following, format adherence, consistency, tokens, latency & cost." },
+            { title: "Choosing on measurement, not intuition", desc: "Select winner empirically." }
+          ], outcome: "Deliver a measured prompt optimization report on a real task." }
+        ]
+      },
+      {
+        level: 4,
+        code: "L4",
+        title: "RAG",
+        phase: "Phase 2 · Retrieval",
+        summary: "Build the retrieval layer that RAG depends on — ingestion, chunking, embeddings, vector search, and hybrid retrieval — then ground LLMs in external knowledge, improve retrieval quality, and learn the major RAG architectures used beyond a naive retrieve-and-generate pipeline.",
+        interviewWeight: "10/10",
+        onTheJobWeight: "9/10",
+        sessionsLabel: "27 of 286 sessions (9%)",
+        cumulativeLabel: "94 of 286 sessions (33%)",
+        assumes: "Level 3 · Prompt Engineering",
+        courses: ["Advanced RAG On CampusX One"],
+        modules: [
+          { code: "M4.1", num: "01", title: "Data ingestion & document processing", sessions: 2, topics: [
+            { title: "Extracting from PDFs, HTML & DOCX", desc: "Parsing and OCR triggers." },
+            { title: "Cleaning while keeping structure", desc: "Preserve headings and metadata." },
+            { title: "Duplicates, updates & re-indexing", desc: "Incremental sync." }
+          ], outcome: "Convert a real-world document collection into clean, structured data ready for retrieval." },
+          { code: "M4.2", num: "02", title: "Chunking strategies", sessions: 2, topics: [
+            { title: "Why documents must be split", desc: "Context and retrieval granularity." },
+            { title: "Fixed, recursive, structural & semantic", desc: "Chunking families." },
+            { title: "Size, overlap, boundaries & metadata", desc: "Tuning parameters." },
+            { title: "Precise chunks vs context-rich chunks", desc: "Recall vs generation context." }
+          ], outcome: "Choose a sensible chunking strategy based on document structure and query type." },
+          { code: "M4.3", num: "03", title: "Embeddings fundamentals", sessions: 2, topics: [
+            { title: "What an embedding represents", desc: "Semantic vector space." },
+            { title: "Generating embeddings", desc: "Document and query encoding." },
+            { title: "Choosing an embedding model", desc: "Dimensions, domain, cost, latency." },
+            { title: "Vector spaces cannot be mixed", desc: "Model consistency." }
+          ], outcome: "Select and use an embedding model appropriate for a retrieval task." },
+          { code: "M4.4", num: "04", title: "Similarity & semantic search", sessions: 2, topics: [
+            { title: "Cosine, dot product & Euclidean", desc: "Distance/similarity metrics." },
+            { title: "Semantic search from scratch", desc: "query → embedding → similarity → top-k." },
+            { title: "Semantic similarity vs keyword match", desc: "Meaning vs lexical terms." },
+            { title: "Where semantic search fails", desc: "IDs, names, numbers, rare terms." }
+          ], outcome: "Build semantic search without relying on a vector database." },
+          { code: "M4.5", num: "05", title: "Vector databases & ANN search", sessions: 3, topics: [
+            { title: "Storing vectors in pgvector or Qdrant", desc: "Persistent vector storage." },
+            { title: "Top-k search with metadata filters", desc: "Filtered retrieval." },
+            { title: "Why ANN search exists", desc: "Approximate vs exact scan." },
+            { title: "HNSW & IVF trade-offs", desc: "Speed, memory, recall." },
+            { title: "Indexing, updates & deletes", desc: "Index maintenance." }
+          ], outcome: "Build and query a scalable vector-search index over a real corpus." },
+          { code: "M4.6", num: "06", title: "Sparse & hybrid retrieval", sessions: 2, topics: [
+            { title: "Lexical retrieval & BM25", desc: "Keyword ranking." },
+            { title: "Sparse vs dense retrieval", desc: "Complementary strengths." },
+            { title: "Hybrid retrieval with RRF", desc: "Reciprocal Rank Fusion." },
+            { title: "When hybrid retrieval helps", desc: "Exact IDs, names, codes." }
+          ], outcome: "Choose between dense, sparse, and hybrid retrieval." },
+          { code: "M4.7", num: "07", title: "Capstone: Build a Hybrid Search Engine", sessions: 1, capstone: "Ship it · Level 4 capstone", topics: [
+            { title: "Ingest, chunk, embed & index a real corpus", desc: "Preserve metadata." },
+            { title: "Dense + BM25 + hybrid retrieval", desc: "Include metadata filters." },
+            { title: "Deploying a search API or UI", desc: "Return top chunks for queries." }
+          ], outcome: "A working hybrid retrieval system ready to become the retrieval component of a RAG application." },
+          { code: "M4.8", num: "08", title: "RAG architecture & when to use it", sessions: 1, topics: [
+            { title: "The core RAG pipeline", desc: "query → retrieve → assemble context → generate answer." },
+            { title: "What RAG solves", desc: "Private, changing, or large corpora." },
+            { title: "When not to use RAG", desc: "Parametric knowledge or full context." },
+            { title: "Retrieval failure vs generation failure", desc: "Root-cause isolation." }
+          ], outcome: "Decide whether a problem genuinely needs RAG." },
+          { code: "M4.9", num: "09", title: "Baseline RAG from scratch", sessions: 2, topics: [
+            { title: "Building the pipeline by hand", desc: "Manual retrieval + generation." },
+            { title: "Retrieve, assemble, generate", desc: "Context packing." },
+            { title: "Prompting for grounded answers", desc: "Evidence-bound responses." },
+            { title: "Handling weak or missing context", desc: "Fallback behavior." },
+            { title: "The effect of k and chunk ordering", desc: "Context sensitivity." }
+          ], outcome: "Build a working RAG application without hiding mechanics behind a framework." },
+          { code: "M4.10", num: "10", title: "Reranking", sessions: 2, topics: [
+            { title: "Retrieve many, rerank, send the best", desc: "Two-stage retrieval." },
+            { title: "Cross-encoder & reranking models", desc: "Pairwise relevance scoring." },
+            { title: "Relevance gained, latency added", desc: "Cost/latency trade-offs." },
+            { title: "When reranking adds little", desc: "Empirical comparison." }
+          ], outcome: "Improve retrieved context quality without blindly increasing k." },
+          { code: "M4.11", num: "11", title: "Query transformation & RAG-Fusion", sessions: 2, topics: [
+            { title: "Why the user question is a poor query", desc: "Query-document mismatch." },
+            { title: "Rewriting, expansion, multi-query & HyDE", desc: "Query reformulation." },
+            { title: "RAG-Fusion", desc: "Multi-query + RRF." },
+            { title: "Handling ambiguous questions", desc: "Sub-queries." },
+            { title: "The extra calls it costs & when to skip", desc: "Latency/cost gating." }
+          ], outcome: "Transform difficult user questions into better retrieval queries." },
+          { code: "M4.12", num: "12", title: "Grounding, citations & abstention", sessions: 1, topics: [
+            { title: "Answering from evidence", desc: "Strict source adherence." },
+            { title: "Attaching claims to sources", desc: "Chunk/page citations." },
+            { title: "Citations are not grounding", desc: "Verify claim support." },
+            { title: "Abstaining on insufficient evidence", desc: "Safe 'I don't know'." },
+            { title: "Keeping evidence and synthesis distinct", desc: "Auditability." }
+          ], outcome: "Produce answers traceable to evidence with reliable abstention." },
+          { code: "M4.13", num: "13", title: "RAG variants & advanced patterns", sessions: 3, topics: [
+            { title: "Naive → Advanced → adaptive RAG", desc: "Architectural progression." },
+            { title: "Self-RAG", desc: "Reflection on retrieval and answers." },
+            { title: "CRAG (Corrective RAG)", desc: "Evidence grading and fallback retrieval." },
+            { title: "Adaptive RAG", desc: "Dynamic routing by query." },
+            { title: "Iterative & Multi-hop RAG", desc: "Multi-step evidence gathering." },
+            { title: "Graph RAG", desc: "Entity/relationship graph retrieval." },
+            { title: "Choosing by failure mode, not novelty", desc: "Trade-off selection." }
+          ], outcome: "Recognize major RAG variants and pick based on failure modes." },
+          { code: "M4.14", num: "14", title: "RAG with frameworks", sessions: 1, topics: [
+            { title: "Rebuilding with LlamaIndex or LangChain", desc: "Framework RAG." },
+            { title: "Indexes, retrievers & query engines", desc: "Abstractions." },
+            { title: "Framework reranking & query transforms", desc: "Built-in components." },
+            { title: "Framework vs hand-built", desc: "Control vs speed." }
+          ], outcome: "Use RAG frameworks productively while retaining first-principles debugging." },
+          { code: "M4.15", num: "15", title: "Capstone: Deploy an Advanced RAG Application", sessions: 1, capstone: "Ship it · Level 4 capstone", topics: [
+            { title: "A document Q&A app end to end", desc: "Ingestion, chunking, retrieval, generation, citations, abstention." },
+            { title: "A baseline plus one real improvement", desc: "Reranking, query transform, hybrid, or advanced RAG." },
+            { title: "Degrading gracefully on weak evidence", desc: "Abstention & fallbacks." },
+            { title: "Tracking latency, tokens & cost", desc: "End-to-end telemetry." },
+            { title: "Deploying as an API or UI", desc: "Publicly reachable service." }
+          ], outcome: "A complete RAG application that goes substantially beyond a basic retrieve → stuff context → generate demo." }
+        ]
+      },
+      {
+        level: 5,
+        code: "L5",
+        title: "AI Agents",
+        phase: "Phase 3 · Agentic",
+        summary: "Build systems where models can decide what to do next, use tools, maintain state, recover from failures, and collaborate with other agents. Planning · tools · MCP · memory · multi-agent · LangGraph.",
+        interviewWeight: "9/10",
+        onTheJobWeight: "7/10",
+        sessionsLabel: "22 of 286 sessions (8%)",
+        cumulativeLabel: "116 of 286 sessions (41%)",
+        assumes: "Level 4 · RAG",
+        courses: [
+          "LangGraph YouTube playlist",
+          "CrewAI On CampusX One",
+          "Agno On CampusX One",
+          "MCP YouTube playlist",
+          "Building Multi-Agent Systems (Coming soon)",
+          "AI Agents using Google ADK YouTube playlist",
+          "Memory in LLMs YouTube playlist"
+        ],
+        modules: [
+          { code: "M5.1", num: "01", title: "What is an agent?", sessions: 1, topics: [
+            { title: "The agent loop", desc: "goal → decide → act → observe → repeat → finish." },
+            { title: "Call vs chain vs workflow vs agent", desc: "Control-flow autonomy." },
+            { title: "Where agents are useful & when a workflow is better", desc: "Avoid over-agenting." },
+            { title: "The components of an agent", desc: "Model, instructions, tools, state/memory, loop, stop conditions." }
+          ], outcome: "Decide whether a problem genuinely requires an agent." },
+          { code: "M5.2", num: "02", title: "ReAct, planning & reflection", sessions: 2, topics: [
+            { title: "The ReAct pattern & manual loop", desc: "Alternating thought/action." },
+            { title: "Step-by-step vs plan-first", desc: "Planning strategies." },
+            { title: "Decomposing, revising & reflection", desc: "Self-correction." },
+            { title: "Stopping conditions & loop protection", desc: "Prevent runaway loops." },
+            { title: "What planning costs", desc: "Latency and token overhead." }
+          ], outcome: "Build an agent capable of solving a multi-step task without hard-coding its exact execution path." },
+          { code: "M5.3", num: "03", title: "Tools for agents", sessions: 2, topics: [
+            { title: "From tool calling to agentic tool use", desc: "Repeated selection." },
+            { title: "Designing tools & improving selection", desc: "Schemas and error messages." },
+            { title: "Sequential, parallel & repeated calls", desc: "Multi-step execution." },
+            { title: "Recovering from tool failures & limiting output size", desc: "Context protection." },
+            { title: "Read-only vs consequential tools", desc: "Confirmation gates." }
+          ], outcome: "Give an agent useful capabilities without uncontrolled access." },
+          { code: "M5.4", num: "04", title: "MCP (Model Context Protocol)", sessions: 3, topics: [
+            { title: "Why MCP exists & tool calling vs MCP", desc: "Standardized integration." },
+            { title: "Host → client → server", desc: "Protocol architecture." },
+            { title: "Building an MCP server & client", desc: "Schemas, transports, auth." },
+            { title: "Permissions & untrusted servers", desc: "Trust boundaries." }
+          ], outcome: "Build a reusable MCP integration exposing a real system." },
+          { code: "M5.5", num: "05", title: "Memory basics", sessions: 2, topics: [
+            { title: "History, state, short- & long-term memory", desc: "Memory taxonomy." },
+            { title: "Storing, retrieving & write → retrieve → update → forget", desc: "Lifecycle." },
+            { title: "Trimming & summarizing growth", desc: "Bound conversation size." }
+          ], outcome: "Build an agent that remembers relevant information during and across interactions." },
+          { code: "M5.6", num: "06", title: "Multi-agent architectures", sessions: 3, topics: [
+            { title: "Why more than one agent & common patterns", desc: "Orchestrator-workers, handoffs, parallel specialists, supervisor." },
+            { title: "Building an orchestrator & passing state", desc: "Delegation and aggregation." },
+            { title: "Worker failure, escalation & multi-agent pitfalls", desc: "Coordination overhead." },
+            { title: "A2A vs MCP & when one strong agent is better", desc: "Interoperability and simplicity." }
+          ], outcome: "Design multi-agent systems only when complexity is justified." },
+          { code: "M5.7", num: "07", title: "Building agents with LangGraph", sessions: 3, topics: [
+            { title: "State, nodes, edges & conditional edges", desc: "Graph primitives." },
+            { title: "Loops, checkpointing & resuming", desc: "Durable execution." },
+            { title: "Human-in-the-loop interrupts & state inspection", desc: "Approval and debugging." },
+            { title: "When a graph beats a loop", desc: "Explicit control." }
+          ], outcome: "Build a controllable, stateful, resumable agent." },
+          { code: "M5.8", num: "08", title: "Sandboxed execution", sessions: 1, topics: [
+            { title: "Why generated code must not run in-process", desc: "Host isolation." },
+            { title: "Sandboxes: E2B, Modal & containers", desc: "Execution environments." },
+            { title: "Restricting filesystem, network & time", desc: "Blast-radius reduction." },
+            { title: "Capturing output safely", desc: "stdout/stderr/artifacts." }
+          ], outcome: "Execute agent-generated code safely in isolated sandboxes." },
+          { code: "M5.9", num: "09", title: "Agent reliability, UX & failure recovery", sessions: 2, topics: [
+            { title: "Common agent failures & budgets", desc: "Step, time, retry, cost caps." },
+            { title: "Idempotent operations & state persistence", desc: "Safe retries and resume." },
+            { title: "Fallbacks, human escalation & UX controls", desc: "Cancel, pause, resume, redirect." }
+          ], outcome: "Build agents that fail predictably and keep users in control." },
+          { code: "M5.10", num: "10", title: "Agent frameworks & libraries", sessions: 2, topics: [
+            { title: "LangGraph", desc: "Graph-based, stateful orchestration." },
+            { title: "Google Agent Development Kit (ADK)", desc: "Sessions, tools, multi-agent, A2A." },
+            { title: "CrewAI", desc: "Crews and Flows." },
+            { title: "Agno", desc: "Agents, Teams & Workflows." },
+            { title: "OpenAI Agents SDK", desc: "Code-first agents with handoffs, sessions, guardrails, tracing." },
+            { title: "Framework comparison matrix", desc: "Abstraction, control, state, MCP/A2A, observability, portability." }
+          ], outcome: "Choose an agent framework based on architecture rather than popularity." },
+          { code: "M5.11", num: "11", title: "Capstone: Build a Production-Style Agent", sessions: 1, capstone: "Ship it · Level 5 capstone", topics: [
+            { title: "Option A · Research agent", desc: "Planner → Researcher → Analyst → Writer." },
+            { title: "Option B · MCP-powered agent", desc: "MCP server + agent using tools/resources." },
+            { title: "Option C · Coding/data agent", desc: "Plan → write → run → inspect → fix in sandbox." },
+            { title: "Capstone requirements", desc: "At least 3 tools, multi-step autonomy, explicit state, stop conditions, recovery, logs, human approval, first-principles explanation." }
+          ], outcome: "A real agent demonstrating planning + tools + state + recovery + controlled autonomy." }
+        ]
+      },
+      {
+        level: 6,
+        code: "L6",
+        title: "Context Engineering",
+        phase: "Phase 3 · Agentic",
+        summary: "Manage the model's limited context window deliberately — decide what enters, what stays, what gets compressed, and what gets moved outside — and build the agent harness that applies these decisions across long-running work.",
+        interviewWeight: "6/10",
+        onTheJobWeight: "8/10",
+        sessionsLabel: "13 of 286 sessions (5%)",
+        cumulativeLabel: "129 of 286 sessions (45%)",
+        assumes: "Level 5 · AI Agents",
+        courses: ["Context Engineering On CampusX One"],
+        modules: [
+          { code: "M6.1", num: "01", title: "The context window as a resource", sessions: 1, topics: [
+            { title: "Context as a budget", desc: "Avoid 'more is always better'." },
+            { title: "Context rot & lost-in-the-middle", desc: "Distraction and degradation." },
+            { title: "Inspecting & allocating budget", desc: "Instructions, history, RAG, memory, tools, state." }
+          ], outcome: "Diagnose when model degradation is really a context-management problem." },
+          { code: "M6.2", num: "02", title: "Context selection & assembly", sessions: 2, topics: [
+            { title: "Assembling the window deliberately", desc: "Always present, retrieved, summarized, or excluded." },
+            { title: "Prioritising, ordering & cutting stale context", desc: "Relevance, recency, provenance." }
+          ], outcome: "Construct the smallest useful context for the current model decision." },
+          { code: "M6.3", num: "03", title: "Compression & compaction", sessions: 2, topics: [
+            { title: "Summarizing history & compacting tool outputs", desc: "Preserve goals and constraints." },
+            { title: "Rolling, hierarchical & structured preservation", desc: "Reduction vs information loss." }
+          ], outcome: "Reduce context size without losing task-critical information." },
+          { code: "M6.4", num: "04", title: "Memory & state offloading", sessions: 2, topics: [
+            { title: "Scratchpads, files & external stores", desc: "Active vs stored context." },
+            { title: "Persisting plans, note-taking agents & freeing space", desc: "Long-running state." }
+          ], outcome: "Build systems that do not require full history inside the active window." },
+          { code: "M6.5", num: "05", title: "Long-context strategies", sessions: 1, topics: [
+            { title: "Why big windows do not solve it", desc: "Positioning and structure." },
+            { title: "Stuffing vs retrieval vs summarization", desc: "Trade-off selection." }
+          ], outcome: "Choose an appropriate strategy for long documents, conversations, and runs." },
+          { code: "M6.6", num: "06", title: "Tool context management", sessions: 1, topics: [
+            { title: "Dynamic tool exposure & filtering outputs", desc: "Keep large results external." },
+            { title: "Stopping observation build-up", desc: "Loop hygiene." }
+          ], outcome: "Keep tool-heavy agents coherent across long trajectories." },
+          { code: "M6.7", num: "07", title: "Context caching & efficiency", sessions: 1, topics: [
+            { title: "Cost of resending static context", desc: "Cache-friendly prefixes." },
+            { title: "Separating static context from state & measuring hit rate", desc: "Efficiency tuning." }
+          ], outcome: "Make large-context applications more efficient without sacrificing quality." },
+          { code: "M6.8", num: "08", title: "Harness engineering", sessions: 2, topics: [
+            { title: "The agent harness & harness vs model problems", desc: "Loop, prompts, tools, state, permissions, environment." },
+            { title: "Designing the loop & what the harness enforces", desc: "Deterministic guardrails and approvals." },
+            { title: "Harnesses for long-running work", desc: "Durable artifacts, AGENTS.md, self-run feedback loops, sub-agents." }
+          ], outcome: "Design a harness that keeps an agent productive across long tasks." },
+          { code: "M6.9", num: "09", title: "Capstone: Context-Managed Long-Horizon Agent", sessions: 1, capstone: "Ship it · Level 6 capstone", topics: [
+            { title: "A long task that degrades naively", desc: "Baseline failure." },
+            { title: "Explicit budget, compaction, offloading & harness", desc: "Progress files, verification, limits." },
+            { title: "Managed vs keep-everything comparison", desc: "Coherence, tokens, latency, cost." }
+          ], outcome: "An agent that stays useful across a long, tool-heavy session because its context is actively managed." }
+        ]
+      },
+      {
+        level: 7,
+        code: "L7",
+        title: "LLM Evaluations",
+        phase: "Phase 4 · Evaluation & Trust",
+        summary: "Design, execute, and automate comprehensive evaluations for Large Language Models and AI applications to ensure quality, safety, and reliability in production environments.",
+        interviewWeight: "8/10",
+        onTheJobWeight: "10/10",
+        sessionsLabel: "17 of 286 sessions (6%)",
+        cumulativeLabel: "146 of 286 sessions (51%)",
+        assumes: "Level 4 · RAG, Level 5 · AI Agents",
+        courses: ["LLM Evaluations YouTube playlist"],
+        modules: [
+          { code: "M7.1", num: "01", title: "Introduction to LLM evaluations", sessions: 1, topics: [
+            { title: "Pitfalls of vibe testing", desc: "Real-world failure lessons." },
+            { title: "Deterministic vs probabilistic & model vs app evals", desc: "Evaluation scopes." },
+            { title: "End-to-end evaluation workflow", desc: "Criteria, datasets, execution, iteration." }
+          ], outcome: "Understand the evaluation workflow compared to traditional software testing." },
+          { code: "M7.2", num: "02", title: "Evaluation methods & paradigms", sessions: 1, topics: [
+            { title: "Programmatic, human & LLM-as-a-Judge", desc: "Execution mechanisms." },
+            { title: "Reference-based vs reference-free & Golden Dataset", desc: "When ground truth is required." }
+          ], outcome: "Select the appropriate evaluation method for each target behavior." },
+          { code: "M7.3", num: "03", title: "Offline vs online evaluations", sessions: 2, topics: [
+            { title: "Offline suites & post-deployment risks", desc: "Drift and regressions." },
+            { title: "System vs quality metrics & online pipelines", desc: "Sampling, alerts, feedback loop." }
+          ], outcome: "Design a dual-layer offline/online evaluation strategy." },
+          { code: "M7.4", num: "04", title: "Model evaluations & benchmarking", sessions: 1, topics: [
+            { title: "Core capabilities, anatomy of a benchmark & pitfalls", desc: "Contamination, saturation, overfitting." }
+          ], outcome: "Critically assess public LLM benchmarks." },
+          { code: "M7.5", num: "05", title: "The evolution of knowledge benchmarks", sessions: 1, topics: [
+            { title: "MMLU, TruthfulQA, AGIEval, GPQA, MMLU-Pro, SimpleQA, HLE", desc: "Why benchmarks keep getting harder." }
+          ], outcome: "Select appropriate tests for frontier models." },
+          { code: "M7.6", num: "06", title: "Custom model evaluations", sessions: 1, topics: [
+            { title: "Evaluating on your actual task", desc: "Shortlisting, custom datasets (e.g., Text-to-SQL), like-for-like comparison." }
+          ], outcome: "Select the best quality/latency/cost model empirically." },
+          { code: "M7.7", num: "07", title: "Building an eval suite & regression testing", sessions: 2, topics: [
+            { title: "Component, pipeline & application levels", desc: "Layered suites." },
+            { title: "Versioning, experiment tracking & CI/CD gates", desc: "Block regressions." },
+            { title: "Self-improving golden dataset", desc: "Production failures back into offline tests." }
+          ], outcome: "Build an automated evaluation suite that prevents regressions." },
+          { code: "M7.8", num: "08", title: "RAG Evals", sessions: 5, topics: [
+            { title: "Component-level evaluation", desc: "Retriever (Recall@k, Precision, Contextual Recall), DeepEval/RAGAS, generator faithfulness." },
+            { title: "Pipeline-level evaluation", desc: "RAG Triad (Contextual Relevancy, Faithfulness, Answer Relevance) & root-cause isolation." },
+            { title: "Application-level evaluation", desc: "Correctness, completeness, citations, latency/cost per query." },
+            { title: "Safety evaluation for RAG", desc: "Harmful outputs, PII protection, direct/indirect injection, jailbreaks, poisoning." }
+          ], outcome: "Evaluate a RAG application across retrieval, generation, pipeline, UX, ops, and safety." },
+          { code: "M7.9", num: "09", title: "Agent Evals", sessions: 3, topics: [
+            { title: "Six dimensions & trajectory evaluation", desc: "Tool selection, args, loops, task completion." },
+            { title: "Failure recovery", desc: "Fault injection, retry, fallback, replan, escalate." },
+            { title: "Agent safety evaluation", desc: "Unauthorized actions, approval gates, injection resistance, scope escape." }
+          ], outcome: "Systematically evaluate agent trajectories, recovery, efficiency, and safety." }
+        ]
+      },
+      {
+        level: 8,
+        code: "L8",
+        title: "AI Security",
+        phase: "Phase 4 · Evaluation & Trust",
+        summary: "Secure LLM, RAG, and agent systems against model-specific attacks, unsafe actions, data leakage, and regulatory risk.",
+        interviewWeight: "5/10",
+        onTheJobWeight: "7/10",
+        sessionsLabel: "15 of 286 sessions (5%)",
+        cumulativeLabel: "161 of 286 sessions (56%)",
+        assumes: "Level 7 · LLM Evaluations",
+        courses: ["AI Security & Guardrails On CampusX One"],
+        modules: [
+          { code: "M8.1", num: "01", title: "AI threat model", sessions: 1, topics: [
+            { title: "Attack surface, trust boundaries & untrusted outputs", desc: "Threat-model before defending." }
+          ], outcome: "Threat-model an LLM application before adding defenses." },
+          { code: "M8.2", num: "02", title: "Prompt injection & data exfiltration", sessions: 3, topics: [
+            { title: "Direct vs indirect injection", desc: "Documents, web, emails, tool outputs." },
+            { title: "Untrusted input + tools + exfiltration & layered defences", desc: "Why prompt wording alone fails." }
+          ], outcome: "Build applications that remain safe even when malicious instructions reach the model." },
+          { code: "M8.3", num: "03", title: "Jailbreaks, guardrails & moderation", sessions: 2, topics: [
+            { title: "Jailbreaks vs injection, input/output guardrails & obfuscation tests", desc: "Defense in depth." }
+          ], outcome: "Reduce unsafe model behavior without relying on a single defensive prompt." },
+          { code: "M8.4", num: "04", title: "Agent & tool security", sessions: 2, topics: [
+            { title: "Least privilege, read-only vs consequential & validation outside LLM", desc: "Approvals, budgets, sandboxing." }
+          ], outcome: "Give agents useful autonomy without unrestricted control." },
+          { code: "M8.5", num: "05", title: "RAG & knowledge security", sessions: 1, topics: [
+            { title: "Retrieved docs as data, poisoning, ACLs & tenant isolation", desc: "Provenance and permissions." }
+          ], outcome: "Secure the knowledge layer underneath a RAG application." },
+          { code: "M8.6", num: "06", title: "Data privacy, PII & secrets", sessions: 2, topics: [
+            { title: "Redaction, logs/traces hygiene, retention, private connectivity & zero retention", desc: "Regulated deployments." }
+          ], outcome: "Minimize sensitive data exposure across prompts, logs, and storage." },
+          { code: "M8.7", num: "07", title: "Red teaming AI systems", sessions: 2, topics: [
+            { title: "Adversarial suites, corpus poisoning, tool abuse & regression tests", desc: "Attack-success and leakage rates." }
+          ], outcome: "Test defenses adversarially instead of assuming they work." },
+          { code: "M8.8", num: "08", title: "Responsible AI & governance", sessions: 1, topics: [
+            { title: "Bias, transparency, risk docs, EU AI Act & India's DPDP, auditability", desc: "Compliance readiness." }
+          ], outcome: "Recognize when an AI application creates governance or compliance obligations." },
+          { code: "M8.9", num: "09", title: "Capstone: Red-Team & Secure an Agentic RAG App", sessions: 1, capstone: "Ship it · Level 8 capstone", topics: [
+            { title: "Attack an existing app", desc: "Direct/indirect injection, poisoned docs, jailbreaks, exfiltration, tool misuse." },
+            { title: "Harden & verify", desc: "Least privilege, ACLs, guardrails, PII protection, approvals, sandboxing, regression tests." }
+          ], outcome: "An AI system designed to remain safe even when the model makes a bad decision or receives malicious input." }
+        ]
+      },
+      {
+        level: 9,
+        code: "L9",
+        title: "AI System Design",
+        phase: "Phase 5 · Production",
+        summary: "Design a complete production AI application and defend every architectural choice across quality, latency, cost, reliability, and user experience.",
+        interviewWeight: "9/10",
+        onTheJobWeight: "8/10",
+        sessionsLabel: "16 of 286 sessions (6%)",
+        cumulativeLabel: "177 of 286 sessions (62%)",
+        assumes: "Level 8 · AI Security",
+        courses: ["AI System Design (Coming soon on CampusX One)", "Further reading: AI Engineering by Chip Huyen"],
+        modules: [
+          { code: "M9.1", num: "01", title: "The AI system design framework", sessions: 2, topics: [
+            { title: "Requirements, modality choice, quality/latency/cost & baseline first", desc: "Defensible architecture." }
+          ], outcome: "Turn a product requirement into a defensible AI architecture." },
+          { code: "M9.2", num: "02", title: "Context & knowledge architecture", sessions: 2, topics: [
+            { title: "Knowledge sources, full context pipeline, hybrid/graph retrieval & freshness", desc: "Access control and provenance." }
+          ], outcome: "Design the knowledge layer supplying the right information at the right time." },
+          { code: "M9.3", num: "03", title: "Model routing & gateways", sessions: 2, topics: [
+            { title: "Gateway abstraction, routing, cascades, fallbacks & centralized limits", desc: "Avoid hard-coded models." }
+          ], outcome: "Avoid designing applications around a single hard-coded model." },
+          { code: "M9.4", num: "04", title: "Latency & inference optimization", sessions: 2, topics: [
+            { title: "Latency breakdown, streaming, parallelism, smaller models & batching", desc: "Throughput at scale." }
+          ], outcome: "Identify latency bottlenecks and choose targeted optimizations." },
+          { code: "M9.5", num: "05", title: "Caching architecture", sessions: 1, topics: [
+            { title: "Four caches, invalidation, semantic caching & hit-rate measurement", desc: "Exact, prefix, retrieval, semantic." }
+          ], outcome: "Use caching as an architectural optimization." },
+          { code: "M9.6", num: "06", title: "Reliability, guardrails & graceful degradation", sessions: 2, topics: [
+            { title: "Timeouts, circuit breakers, queues, boundary guardrails & SLAs", desc: "Approvals and fallbacks." }
+          ], outcome: "Design a system that remains useful when AI components fail." },
+          { code: "M9.7", num: "07", title: "AI pipeline orchestration", sessions: 1, topics: [
+            { title: "End-to-end flow, deterministic vs delegated decisions, sync/async/queues", desc: "Clear component boundaries." }
+          ], outcome: "Turn individual AI components into a coherent production system." },
+          { code: "M9.8", num: "08", title: "Monitoring, feedback & continuous improvement", sessions: 1, topics: [
+            { title: "Production evals, explicit/implicit feedback, versioning & deploy-observe loop", desc: "Continuous improvement." }
+          ], outcome: "Design AI products that improve from real-world usage." },
+          { code: "M9.9", num: "09", title: "AI system design case studies", sessions: 2, topics: [
+            { title: "Customer-support copilot", desc: "RAG, citations, routing, caching, escalation." },
+            { title: "Coding assistant", desc: "Codebase context, retrieval, sandboxing, long-running tasks." },
+            { title: "Deep research agent", desc: "Search, planning, parallel tools, context budgets, recovery." }
+          ], outcome: "Defend architectural decisions rather than merely draw boxes and arrows." },
+          { code: "M9.10", num: "10", title: "Capstone: AI System Design Document", sessions: 1, capstone: "Ship it · Level 9 capstone", topics: [
+            { title: "A complete design document", desc: "Requirements, traffic, architecture, routing, RAG/context, agents, caching, cost/latency, reliability, security, evals, scaling." },
+            { title: "A diagram and the rejected alternatives", desc: "Explicit trade-offs." }
+          ], outcome: "A design you could defend in an AI system-design interview or architecture review." }
+        ]
+      },
+      {
+        level: 10,
+        code: "L10",
+        title: "LLMOps: From Development to Production",
+        phase: "Phase 5 · Production",
+        summary: "Take the RAG application and the agent you have already built into production — versioned, evaluated on every change, guarded, containerized, deployed on AWS, and monitored — and keep them improving once real users arrive.",
+        interviewWeight: "7/10",
+        onTheJobWeight: "9/10",
+        sessionsLabel: "23 of 286 sessions (8%)",
+        cumulativeLabel: "200 of 286 sessions (70%)",
+        assumes: "Level 0 · Level 4 · Level 5 · Level 7 · Level 8",
+        courses: ["LLMOps On CampusX One"],
+        modules: [
+          { code: "M10.1", num: "01", title: "What LLMOps adds", sessions: 1, mentalModel: "Code + prompts + model + data + tools = one release, and every part of it can change behavior", topics: [
+            { title: "LLMOps vs MLOps & application vs model LLMOps", desc: "Release boundaries." },
+            { title: "Why LLM systems are hard to operate & lifecycle", desc: "track → evaluate → guard → serve → ship → deploy → monitor → improve." }
+          ], outcome: "Explain what has to be versioned, tested, and watched for safe releases." },
+          { code: "M10.2", num: "02", title: "Preparing your apps for production", sessions: 1, topics: [
+            { title: "Reuse L4 & L5 apps, config over code, pinned versions & traceability", desc: "Request IDs and eval baseline." }
+          ], outcome: "Structure apps so behavior-changing settings are explicit and versioned." },
+          { code: "M10.3", num: "03", title: "Experiment tracking & prompt versioning", sessions: 2, topics: [
+            { title: "MLflow experiments & Langfuse prompt registry", desc: "Staging/production labels, fallbacks, rollbacks, linked traces." }
+          ], outcome: "Keep reproducible history of prompts and configurations." },
+          { code: "M10.4", num: "04", title: "Evaluation as a release gate", sessions: 2, topics: [
+            { title: "DeepEval CI tests, RAG/agent thresholds & non-determinism", desc: "Block regressions before merge." }
+          ], outcome: "Prevent regressions from reaching production unnoticed." },
+          { code: "M10.5", num: "05", title: "Runtime guardrails", sessions: 2, topics: [
+            { title: "Guardrails AI, NeMo Guardrails, agent caps & block logging", desc: "Measure latency and false positives." }
+          ], outcome: "Run apps behind measured input, output, and agent guardrails." },
+          { code: "M10.6", num: "06", title: "Application serving & containerization", sessions: 3, topics: [
+            { title: "FastAPI SSE streaming, health/readiness, thin Streamlit UI & Docker Compose", desc: "Runtime secrets." }
+          ], outcome: "Serve a streaming, containerized stack reproducibly." },
+          { code: "M10.7", num: "07", title: "CI/CD with GitHub Actions", sessions: 2, mentalModel: "Push → unit tests → eval gate → build & tag → registry → staging → approve → production", topics: [
+            { title: "Tests → eval gate → commit-tagged images, approvals & rollback", desc: "Automated release pipeline." }
+          ], outcome: "Automate tested, tagged, deployable images with quality gates." },
+          { code: "M10.8", num: "08", title: "Deployment on AWS", sessions: 3, topics: [
+            { title: "EC2 IAM roles, Secrets Manager, CodeDeploy & ALB/Auto Scaling", desc: "Scale on concurrency; respect provider rate limits." }
+          ], outcome: "Run both apps on AWS with automated releases and rollbacks." },
+          { code: "M10.9", num: "09", title: "Monitoring & observability", sessions: 3, topics: [
+            { title: "Prometheus/Node Exporter, Grafana dashboards, alerts & Langfuse traces", desc: "Online evals and feedback loop." }
+          ], outcome: "Monitor health, cost, and quality in production." },
+          { code: "M10.10", num: "10", title: "Incidents, rollbacks & change management", sessions: 1, topics: [
+            { title: "LLM-specific incidents, runbooks, re-eval on model changes & blameless reviews", desc: "Fast recovery." }
+          ], outcome: "Detect, contain, and recover from LLM incidents with runbooks." },
+          { code: "M10.11", num: "11", title: "Capstone: LLMOps Project", sessions: 3, capstone: "Ship it · Level 10 capstone", topics: [
+            { title: "Full lifecycle delivery", desc: "Versioned prompts, MLflow runs, CI eval gate, guardrails, Docker Compose, GitHub Actions → AWS EC2/CodeDeploy, Grafana/Langfuse, rollback & runbook." }
+          ], outcome: "A deployed LLM application where every change is versioned and evaluated before release." }
+        ]
+      },
+      {
+        level: 11,
+        code: "L11",
+        title: "Managed AI Platforms",
+        phase: "Phase 5 · Production",
+        summary: "Ship an AI application on the platforms teams actually buy — a cloud provider's managed platform, an open-weight hosting provider, or a router spanning several — and know which parts to hand over and which to keep.",
+        interviewWeight: "6/10",
+        onTheJobWeight: "7/10",
+        sessionsLabel: "18 of 286 sessions (6%)",
+        cumulativeLabel: "218 of 286 sessions (76%)",
+        assumes: "Level 9 · AI System Design, Level 10 · LLMOps",
+        courses: ["No direct course mapping yet — CampusX One Q&A"],
+        modules: [
+          { code: "M11.1", num: "01", title: "The three ways to consume a model", sessions: 1, mentalModel: "One application, three consumption paths → public API · managed platform in your cloud · open weights you or a provider host", topics: [
+            { title: "Public API, managed cloud platform & hosted open weights", desc: "Compliance, latency, cost, gateway placement." }
+          ], outcome: "Place any AI workload on the right consumption path." },
+          { code: "M11.2", num: "02", title: "Platform anatomy: Bedrock, Vertex AI & Azure AI Foundry", sessions: 2, topics: [
+            { title: "Catalogs, unified APIs, model swapping & what stays yours", desc: "Cross-platform vocabulary." }
+          ], outcome: "Work confidently on at least one managed platform and map concepts across all three." },
+          { code: "M11.3", num: "03", title: "Identity, networking & tenancy", sessions: 2, topics: [
+            { title: "Cloud IAM/workload identity, private connectivity, tenant isolation & CMK", desc: "Zero API keys." }
+          ], outcome: "Deploy an AI workload surviving enterprise security review." },
+          { code: "M11.4", num: "04", title: "Regions, residency & compliance", sessions: 1, topics: [
+            { title: "Regional availability, Indian data-localization, retention & training terms", desc: "Auditability." }
+          ], outcome: "State exact data location, retention, and terms for any workload." },
+          { code: "M11.5", num: "05", title: "Capacity, quotas & cost", sessions: 2, topics: [
+            { title: "On-demand vs provisioned throughput, bursts, attribution & budgets", desc: "TCO modeling." }
+          ], outcome: "Size capacity and forecast spend across pricing models." },
+          { code: "M11.6", num: "06", title: "Open-weight model platforms", sessions: 2, mentalModel: "Open weights are a ladder: someone else's API → someone else's GPUs → your GPUs", topics: [
+            { title: "Hugging Face, serverless hosts, GPU clouds & self-hosting (vLLM/TGI/Ollama)", desc: "Cold starts and VRAM sizing." }
+          ], outcome: "Run open-weight models on the right rung of the hosting ladder." },
+          { code: "M11.7", num: "07", title: "Model routers & LLM gateways", sessions: 2, topics: [
+            { title: "OpenRouter, Portkey, LiteLLM, failover, virtual keys & gateway caching", desc: "Critical-path risks." }
+          ], outcome: "Route multi-provider traffic with failover and spend governance." },
+          { code: "M11.8", num: "08", title: "Managed building blocks: build or buy", sessions: 3, mentalModel: "Buy the plumbing you cannot differentiate on, build the layer your product is judged by", topics: [
+            { title: "Managed RAG, agents, guardrails, evals & fine-tuning", desc: "Portability cost." }
+          ], outcome: "Make defensible build-or-buy decisions layer by layer." },
+          { code: "M11.9", num: "09", title: "Portability, lock-in & migration", sessions: 2, topics: [
+            { title: "Portable vs locked assets, abstractions, eval-gated migrations & multi-cloud", desc: "Exit planning." }
+          ], outcome: "Adopt platforms without getting trapped by hidden coupling." },
+          { code: "M11.10", num: "10", title: "Capstone: deploy on a managed platform", sessions: 1, capstone: "Ship it · Level 11 capstone", topics: [
+            { title: "Redeploy an app with cloud IAM, private path, build/buy mix, evals, gateway & decision record", desc: "Regulated-ready deployment." }
+          ], outcome: "A production-grade managed-platform deployment with documented trade-offs." }
+        ]
+      },
+      {
+        level: 12,
+        code: "L12",
+        title: "Multimodal 101: Beyond Text",
+        phase: "Phase 6 · Frontier & Proof",
+        summary: "Build a strong mental model of how models handle images, audio, and video, why they fail differently from text models, and how to choose and use the right model when a task stops being text-only.",
+        interviewWeight: "4/10",
+        onTheJobWeight: "5/10",
+        sessionsLabel: "20 of 286 sessions (7%)",
+        cumulativeLabel: "238 of 286 sessions (83%)",
+        assumes: "Level 1 · Level 2 · Level 4 · RAG",
+        courses: ["Multimodal course mapping pending on CampusX One"],
+        modules: [
+          { code: "M12.1", num: "01", title: "Beyond text: what a multimodal model is", sessions: 1, mentalModel: "Image / audio / video → tokens → the same transformer you already understand → text out", topics: [
+            { title: "Native multimodal vs bolted-on pipelines & text as interlingua", desc: "Fidelity trade-offs." }
+          ], outcome: "Explain native multimodal models vs stitched pipelines." },
+          { code: "M12.2", num: "02", title: "Vision: how images become tokens", sessions: 1, topics: [
+            { title: "Patches, resolution token cost, tiling, cropping & context sharing", desc: "Visual token budgets." }
+          ], outcome: "Estimate image token cost and choose resolution/cropping strategies." },
+          { code: "M12.3", num: "03", title: "Vision: capabilities & failure modes", sessions: 1, topics: [
+            { title: "OCR/extraction vs counting, geometry, dense tables & hallucinated details", desc: "Verification steps." }
+          ], outcome: "Predict vision failure modes and add safeguards." },
+          { code: "M12.4", num: "04", title: "Vision: documents, charts & visual RAG", sessions: 3, mentalModel: "Document → Pages → Text layer + page images → Layout & regions → Structured fields or retrievable units", topics: [
+            { title: "PDFs/scans, layout/tables, schema extraction, citations & visual RAG", desc: "Human review routing." }
+          ], outcome: "Build a document pipeline with validated fields and page citations." },
+          { code: "M12.5", num: "05", title: "Vision: image & video generation", sessions: 2, mentalModel: "Noise → repeated denoising guided by the prompt → image", topics: [
+            { title: "Diffusion vs next-token, seeds, img2img/inpainting, video & rights", desc: "Cost per accepted asset." }
+          ], outcome: "Control image/video generation and evaluate rights/cost." },
+          { code: "M12.6", num: "06", title: "Audio: how sound becomes tokens", sessions: 1, topics: [
+            { title: "Waveform → spectrogram/tokens, per-second cost, STT pipelines vs audio-native", desc: "Latency sensitivity." }
+          ], outcome: "Choose between transcription pipelines and audio-native models." },
+          { code: "M12.7", num: "07", title: "Audio: speech to text & text to speech", sessions: 2, topics: [
+            { title: "Whisper, streaming STT, accents/code-mixing, diarization & TTS", desc: "Naturalness vs latency." }
+          ], outcome: "Build STT and TTS flows handling real-world audio constraints." }
+        ]
+      },
+      {
+        level: 13,
+        code: "L13",
+        title: "Fine-Tuning",
+        phase: "Phase 6 · Frontier & Proof",
+        summary: "Fine-tune a model only when prompting, retrieval, and orchestration have measurably run out, and prove with evaluation numbers that the tune was worth its data, training, and serving cost.",
+        interviewWeight: "7/10",
+        onTheJobWeight: "3/10",
+        sessionsLabel: "16 of 286 sessions (6%)",
+        cumulativeLabel: "254 of 286 sessions (89%)",
+        assumes: "Level 1 · Level 7 · Level 11",
+        courses: ["No direct course mapping yet — CampusX One Q&A"],
+        modules: [
+          { code: "M13.1", num: "01", title: "Should you fine-tune?", sessions: 1, mentalModel: "Prompt → retrieval → tools → stronger model → fine-tune, climbing only when the rung below has measurably failed", topics: [
+            { title: "When fine-tuning helps vs hurts, full TCO & base-model lock-in", desc: "Evidence-first gating." }
+          ], outcome: "Decide whether a task justifies fine-tuning." },
+          { code: "M13.2", num: "02", title: "Data curation for fine-tuning", sessions: 2, topics: [
+            { title: "Chat templates, response loss masking, deduplication, leak-free splits & PII", desc: "Dataset versioning." }
+          ], outcome: "Produce a clean, versioned, leak-free fine-tuning dataset." },
+          { code: "M13.3", num: "03", title: "Supervised Fine-Tuning (SFT)", sessions: 2, mentalModel: "Examples → loss on the target tokens → small weight updates → checkpoint chosen on validation, not on training loss", topics: [
+            { title: "TRL training runs, hyperparameters, loss curves & catastrophic forgetting", desc: "Output inspection." }
+          ], outcome: "Run SFT and select a checkpoint on validation behavior." },
+          { code: "M13.4", num: "04", title: "LoRA & QLoRA", sessions: 2, mentalModel: "Frozen base model + small trained adapter = tuned behavior, at a fraction of the memory and storage", topics: [
+            { title: "Low-rank adapters, quantization, Unsloth/Axolotl & VRAM estimation", desc: "Reproducible configs." }
+          ], outcome: "Fine-tune an open-weight model efficiently on a single GPU." },
+          { code: "M13.5", num: "05", title: "Preference tuning & DPO", sessions: 2, topics: [
+            { title: "Preference pairs, rater agreement, length bias & DPO after SFT", desc: "Style and refusal tuning." }
+          ], outcome: "Apply DPO when pairwise preferences beat single demonstrations." },
+          { code: "M13.6", num: "06", title: "Reinforcement Fine-Tuning (RFT)", sessions: 1, mentalModel: "Model output → grader → reward → policy update, so the grader decides what the model learns", topics: [
+            { title: "Verifiable tasks, reward design & reward hacking", desc: "Grader stress-testing." }
+          ], outcome: "Recognize RFT-fit tasks and design tamper-resistant graders." },
+          { code: "M13.7", num: "07", title: "Distillation", sessions: 1, topics: [
+            { title: "Teacher → student filtering, latency/cost gains, error propagation & terms", desc: "Small-model specialization." }
+          ], outcome: "Distill narrow workloads while measuring capability loss." },
+          { code: "M13.8", num: "08", title: "Evaluating fine-tunes", sessions: 2, topics: [
+            { title: "Base/prompted/frontier baselines, held-out evals, regressions & decision record", desc: "Before-and-after proof." }
+          ], outcome: "Prove measurable value without unacceptable regressions." },
+          { code: "M13.9", num: "09", title: "Serving the adapter", sessions: 2, mentalModel: "Base model + versioned adapter + matching chat template → served behind your gateway → evaluated in production", topics: [
+            { title: "Merged vs adapter hosting, multi-LoRA vLLM, Ollama quantization & rollbacks", desc: "Retraining triggers." }
+          ], outcome: "Deploy and version fine-tuned models behind a gateway." },
+          { code: "M13.10", num: "10", title: "Capstone: a LoRA that beats a prompted baseline", sessions: 1, capstone: "Ship it · Level 13 capstone", topics: [
+            { title: "End-to-end measured tune", desc: "Threshold, baseline, leak-free data, LoRA/QLoRA, regression check, serving & decision record." }
+          ], outcome: "A served fine-tuned model beating a strong prompted baseline on a stated metric." }
+        ]
+      },
+      {
+        level: 14,
+        code: "P14",
+        title: "Projects",
+        phase: "Phase 6 · Frontier & Proof",
+        summary: "Proof, not concepts. Portfolio builds that compose earlier levels. Ship 3–5 public.",
+        interviewWeight: "10/10",
+        onTheJobWeight: "6/10",
+        sessionsLabel: "16 of 286 sessions (6%)",
+        cumulativeLabel: "270 of 286 sessions (94%)",
+        assumes: "Level 4 · Level 5 · Level 10 · Level 12",
+        courses: ["No direct course mapping yet — CampusX One Q&A"],
+        modules: [
+          { code: "P14.1", num: "01", title: "Document Q&A platform", sessions: 3, topics: [{ title: "Compose L4 with FastAPI and a retrieval eval; deploy publicly.", desc: "End-to-end grounded document Q&A." }], outcome: "Publicly deployed RAG platform with retrieval evaluation." },
+          { code: "P14.2", num: "02", title: "Resume ↔ JD screening agent", sessions: 2, topics: [{ title: "Demonstrate tool calling and structured output on a real business task.", desc: "Validated matching and evidence." }], outcome: "Structured, auditable screening workflow." },
+          { code: "P14.3", num: "03", title: "Multi-agent research report system", sessions: 3, topics: [{ title: "Show LangGraph orchestration and state management (L5).", desc: "Coordinated research and synthesis." }], outcome: "Stateful multi-agent research system." },
+          { code: "P14.4", num: "04", title: "MCP server for a real tool", sessions: 2, topics: [{ title: "Connect a model to a calendar/CRM/task manager — the 2026 pattern.", desc: "Scoped tools and auth." }], outcome: "Reusable MCP server integration." },
+          { code: "P14.5", num: "05", title: "Monitored production API", sessions: 2, topics: [{ title: "Tell the ops story: routing, fallback, cost caps, tracing (L10).", desc: "Observability and alerts." }], outcome: "Production-operated LLM service." },
+          { code: "P14.6", num: "06", title: "Voice or multimodal build", sessions: 3, topics: [{ title: "Ship a realtime voice agent or a vision pipeline (L12).", desc: "Latency-aware multimodal build." }], outcome: "Deployed multimodal application." },
+          { code: "P14.7", num: "07", title: "Portfolio & positioning", sessions: 1, topics: [{ title: "Write projects up, publish to GitHub, record demos, and present the work.", desc: "Clear engineering proof." }], outcome: "Publishable portfolio with demos and trade-off writeups." }
+        ]
+      },
+      {
+        level: 15,
+        code: "M15",
+        title: "GenAI / AI Engineer Interview Prep",
+        phase: "Phase 7 · Interview",
+        summary: "Convert everything learned across the roadmap into interview performance. This level does not re-teach concepts; it focuses on scenario-based questions, system-design discussions, debugging cases, trade-offs, and defending real engineering decisions under interview conditions.",
+        interviewWeight: "9/10",
+        onTheJobWeight: "1/10",
+        sessionsLabel: "16 of 286 sessions (6%)",
+        cumulativeLabel: "286 of 286 sessions (100%)",
+        assumes: "Level 14 · Projects",
+        courses: ["AI Engineer Interview Prep On CampusX One"],
+        modules: [
+          { code: "M15.1", num: "01", title: "Interview strategy & role positioning", sessions: 1, topics: [
+            { title: "Shift to system design & debugging, JD reading, role distinctions & API vs self-hosted", desc: "Targeted prep plan." }
+          ], outcome: "Prioritize interview prep and position your skillset clearly." },
+          { code: "M15.2", num: "02", title: "Production RAG interview scenarios", sessions: 2, topics: [
+            { title: "Messy ingestion, concurrent scale, stateless services, infra & 'quality dropped after a week'", desc: "Root-cause isolation." }
+          ], outcome: "Whiteboard and defend production-scale RAG architectures." },
+          { code: "M15.3", num: "03", title: "Agentic AI interview scenarios", sessions: 2, topics: [
+            { title: "Workflow vs agent, loops/cost/permissions, HITL & trajectory debugging", desc: "Bounded autonomy." }
+          ], outcome: "Defend agent designs under realistic failure modes." },
+          { code: "M15.4", num: "04", title: "Fine-tuning & model adaptation interviews", sessions: 1, topics: [
+            { title: "Prompt vs RAG vs FT, LoRA/QLoRA/quantization, serving & accuracy drift debugging", desc: "Trade-off clarity." }
+          ], outcome: "Defend model-adaptation choices and debug drift." },
+          { code: "M15.5", num: "05", title: "LLMOps & production debugging interviews", sessions: 2, topics: [
+            { title: "Latency spikes, outages, cost explosions, monitoring signals & alert vs rollback", desc: "Incident response." }
+          ], outcome: "Troubleshoot live AI systems under interview pressure." },
+          { code: "M15.6", num: "06", title: "AI system-design interviews", sessions: 2, topics: [
+            { title: "Assumptions, simplest baseline, full-stack whiteboarding & enterprise constraints", desc: "Trade-off defense." }
+          ], outcome: "Run structured AI system-design interviews end to end." },
+          { code: "M15.7", num: "07", title: "Staying current without chasing hype", sessions: 1, topics: [
+            { title: "Benchmarks → shortlist → custom evals → rollout", desc: "Disciplined evaluation." }
+          ], outcome: "Demonstrate engineering judgment over hype." },
+          { code: "M15.8", num: "08", title: "Project & portfolio defense", sessions: 2, topics: [
+            { title: "Problem → architecture → results, quantified metrics, failures & tough follow-ups", desc: "100x traffic, cost cuts." }
+          ], outcome: "Defend projects as engineering decisions." },
+          { code: "M15.9", num: "09", title: "Behavioral communication for AI engineers", sessions: 1, topics: [
+            { title: "Assumptions first, progressive whiteboarding, measuring over bluffing & STAR-L", desc: "Clear executive signal." }
+          ], outcome: "Make strong technical thinking visible." },
+          { code: "M15.10", num: "10", title: "Capstone: Full Mock GenAI Interview Loop", sessions: 2, capstone: "Ship it · Level 15 capstone", topics: [
+            { title: "Round 1 · Scenario & debugging", desc: "RAG drop, agent loop, latency spike, FT regression, cost jump." },
+            { title: "Round 2 · System design", desc: "Ambiguous brief → baseline → full architecture & trade-offs." },
+            { title: "Round 3 · Project defense", desc: "Deep follow-ups on one flagship project." }
+          ], outcome: "Reason like an AI engineer under full interview conditions." }
+        ]
+      }
+    ];
+
+    const STORAGE_KEY = "campusx_ai_roadmap_2026_v2";
+
+    let state = {
+      activeLevel: 0,
+      filter: "all",      // "all" | "uncovered" | "covered"
+      search: "",
+      nightPaper: false,
+      checked: {},      // { [itemId]: boolean }
+      notes: {},        // { [itemId]: string }
+      openNotes: {}     // { [itemId]: boolean }
+    };
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          state = {
+            activeLevel: Number.isInteger(parsed.activeLevel) ? Math.min(Math.max(parsed.activeLevel, 0), 15) : 0,
+            filter: ["all", "uncovered", "covered"].includes(parsed.filter) ? parsed.filter : "all",
+            search: typeof parsed.search === "string" ? parsed.search : "",
+            nightPaper: Boolean(parsed.nightPaper),
+            checked: parsed.checked && typeof parsed.checked === "object" ? parsed.checked : {},
+            notes: parsed.notes && typeof parsed.notes === "object" ? parsed.notes : {},
+            openNotes: parsed.openNotes && typeof parsed.openNotes === "object" ? parsed.openNotes : {}
+          };
+        }
+      } catch (err) {
+        showBanner("Could not read saved progress from localStorage.");
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (err) {
+        showBanner("Could not save progress to localStorage.");
+      }
+    }
+
+    function showBanner(msg, withConfirm = false) {
+      document.getElementById("statusBannerText").textContent = msg;
+      document.getElementById("confirmResetBtn").classList.toggle("hidden", !withConfirm);
+      document.getElementById("statusBanner").classList.remove("hidden");
+    }
+
+    function hideBanner() {
+      document.getElementById("statusBanner").classList.add("hidden");
+    }
+
+    function getLevelItemIds(lvl) {
+      const ids = [];
+      lvl.modules.forEach(mod => {
+        mod.topics.forEach((_, idx) => ids.push(`${mod.code}-t${idx + 1}`));
+        if (mod.outcome) ids.push(`${mod.code}-out`);
+      });
+      return ids;
+    }
+
+    function getModuleItemIds(mod) {
+      const ids = mod.topics.map((_, idx) => `${mod.code}-t${idx + 1}`);
+      if (mod.outcome) ids.push(`${mod.code}-out`);
+      return ids;
+    }
+
+    function updateOverallProgress() {
+      const allIds = ROADMAP_DATA.flatMap(getLevelItemIds);
+      const done = allIds.filter(id => Boolean(state.checked[id])).length;
+      const total = allIds.length;
+      const pct = total ? Math.round((done / total) * 100) : 0;
+      document.getElementById("overallProgressText").textContent = `${done} / ${total} (${pct}%)`;
+      document.getElementById("overallProgressFill").style.width = `${pct}%`;
+    }
+
+    function renderChapterSidebar() {
+      const nav = document.getElementById("chapterNavList");
+      nav.innerHTML = ROADMAP_DATA.map(lvl => {
+        const ids = getLevelItemIds(lvl);
+        const done = ids.filter(id => Boolean(state.checked[id])).length;
+        const pct = ids.length ? Math.round((done / ids.length) * 100) : 0;
+        const isActive = lvl.level === state.activeLevel;
+        return `
+          <button
+            type="button"
+            data-level-jump="${lvl.level}"
+            class="w-full text-left px-2.5 py-2 rounded-xl border transition ${
+              isActive
+                ? 'bg-page border-sage shadow-xs'
+                : 'border-transparent hover:bg-page'
+            }"
+          >
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-mono text-[11px] font-medium ${isActive ? 'text-sage' : 'text-sepia'}">${lvl.code}</span>
+              <span class="font-mono text-[10px] text-sepia">${done}/${ids.length}</span>
+            </div>
+            <div class="font-medium text-ink truncate mt-0.5">${escapeHtml(lvl.title)}</div>
+            <div class="h-1 w-full rounded-full bg-rule mt-1.5 overflow-hidden">
+              <div class="h-full bg-sage rounded-full" style="width:${pct}%"></div>
+            </div>
+          </button>
+        `;
+      }).join("");
+
+      nav.querySelectorAll("[data-level-jump]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          state.activeLevel = Number(btn.getAttribute("data-level-jump"));
+          saveState();
+          renderAll();
+          if (window.innerWidth < 1024) setSidebarOpen(false);
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        });
+      });
+    }
+
+    function renderReadingPane() {
+      const lvl = ROADMAP_DATA[state.activeLevel] || ROADMAP_DATA[0];
+      const pane = document.getElementById("levelReadingPane");
+      const q = state.search.trim().toLowerCase();
+
+      const levelIds = getLevelItemIds(lvl);
+      const levelDone = levelIds.filter(id => Boolean(state.checked[id])).length;
+      const levelPct = levelIds.length ? Math.round((levelDone / levelIds.length) * 100) : 0;
+
+      const modulesHtml = lvl.modules.map(mod => {
+        const modIds = getModuleItemIds(mod);
+        const modDone = modIds.filter(id => Boolean(state.checked[id])).length;
+        const modPct = modIds.length ? Math.round((modDone / modIds.length) * 100) : 0;
+        const modAllChecked = modIds.length > 0 && modDone === modIds.length;
+
+        const matchingTopics = mod.topics
+          .map((topic, idx) => ({ topic, id: `${mod.code}-t${idx + 1}` }))
+          .filter(({ topic, id }) => {
+            const isCovered = Boolean(state.checked[id]);
+            if (state.filter === "covered" && !isCovered) return false;
+            if (state.filter === "uncovered" && isCovered) return false;
+            if (!q) return true;
+            const note = (state.notes[id] || "").toLowerCase();
+            return (
+              topic.title.toLowerCase().includes(q) ||
+              topic.desc.toLowerCase().includes(q) ||
+              mod.code.toLowerCase().includes(q) ||
+              mod.title.toLowerCase().includes(q) ||
+              note.includes(q)
+            );
+          });
+
+        const outId = `${mod.code}-out`;
+        const outCovered = Boolean(state.checked[outId]);
+        const showOutcome =
+          mod.outcome &&
+          (state.filter === "all" ||
+            (state.filter === "covered" && outCovered) ||
+            (state.filter === "uncovered" && !outCovered)) &&
+          (!q || mod.outcome.toLowerCase().includes(q) || mod.title.toLowerCase().includes(q));
+
+        if ((state.filter !== "all" || q) && matchingTopics.length === 0 && !showOutcome) {
+          return "";
+        }
+
+        const topicsCards = matchingTopics.map(({ topic, id }) => {
+          const isCovered = Boolean(state.checked[id]);
+          const noteText = state.notes[id] || "";
+          const noteOpen = Boolean(state.openNotes[id]) || noteText.trim().length > 0;
+          const hasNote = noteText.trim().length > 0;
+
+          return `
+            <div class="rounded-xl border border-rule bg-parchment px-4 py-3 transition">
+              <div class="flex items-start gap-3">
+                <input
+                  type="checkbox"
+                  class="study-check mt-0.5"
+                  data-check-id="${id}"
+                  ${isCovered ? "checked" : ""}
+                  aria-label="Mark ${escapeHtml(topic.title)} as covered"
+                />
+                <div class="flex-1 min-w-0">
+                  <div class="flex items-start justify-between gap-2">
+                    <span class="text-sm font-medium leading-snug ${isCovered ? 'line-through text-sepia' : ''}">
+                      ${escapeHtml(topic.title)}
+                    </span>
+                    <button
+                      type="button"
+                      data-note-toggle="${id}"
+                      class="text-[11px] font-mono shrink-0 px-2 py-0.5 rounded border transition ${
+                        hasNote
+                          ? 'border-terracotta text-terracotta bg-page'
+                          : 'border-transparent text-sepia hover:border-rule hover:text-ink'
+                      }"
+                    >
+                      ${hasNote ? "Note ●" : "+ Note"}
+                    </button>
+                  </div>
+                  <p class="text-xs sm:text-sm text-sepia mt-1 leading-relaxed">
+                    ${escapeHtml(topic.desc)}
+                  </p>
+                  ${noteOpen ? `
+                    <textarea
+                      rows="2"
+                      data-note-input="${id}"
+                      placeholder="Write your study note…"
+                      class="mt-2.5 w-full rounded-lg border border-rule bg-page px-3 py-2 text-xs text-ink placeholder:text-sepia focus:outline-none focus:border-terracotta"
+                    >${escapeHtml(noteText)}</textarea>
+                  ` : ""}
+                </div>
+              </div>
+            </div>
+          `;
+        }).join("");
+
+        return `
+          <section class="rounded-2xl bg-linen border border-rule p-5 sm:p-6">
+            <div class="flex flex-wrap items-start justify-between gap-3 pb-3.5 mb-4 border-b border-rule">
+              <div class="flex items-start gap-3">
+                <input
+                  type="checkbox"
+                  class="study-check mt-1"
+                  data-module-check="${mod.code}"
+                  ${modAllChecked ? "checked" : ""}
+                  aria-label="Toggle all items in ${escapeHtml(mod.title)}"
+                />
+                <div>
+                  <div class="flex flex-wrap items-center gap-2 text-xs font-mono text-sepia">
+                    <span>${mod.num}</span>
+                    <span>·</span>
+                    <span class="text-sage font-medium">${mod.code}</span>
+                    <span>·</span>
+                    <span>${mod.sessions} ${mod.sessions === 1 ? "session" : "sessions"}</span>
+                    ${mod.capstone ? `<span class="px-2 py-0.5 rounded bg-parchment border border-terracotta text-terracotta text-[10px] font-medium">${escapeHtml(mod.capstone)}</span>` : ""}
+                  </div>
+                  <h3 class="font-serif text-xl sm:text-2xl font-medium mt-1">${escapeHtml(mod.title)}</h3>
+                </div>
+              </div>
+              <div class="text-right font-mono text-xs">
+                <div class="font-medium">${modDone} / ${modIds.length}</div>
+                <div class="text-sepia">${modPct}%</div>
+              </div>
+            </div>
+
+            <div class="h-1.5 w-full rounded-full bg-page border border-rule overflow-hidden mb-4">
+              <div class="h-full bg-sage rounded-full transition-all duration-300" style="width:${modPct}%"></div>
+            </div>
+
+            <div class="space-y-2.5">${topicsCards}</div>
+
+            ${mod.mentalModel ? `
+              <div class="mt-4 rounded-xl bg-page border-l-2 border-terracotta px-4 py-3 text-xs sm:text-sm">
+                <span class="font-mono text-[10px] uppercase tracking-wider text-terracotta mr-2">Mental model</span>
+                <span class="italic">${escapeHtml(mod.mentalModel)}</span>
+              </div>
+            ` : ""}
+
+            ${mod.tryIt ? `
+              <div class="mt-3 rounded-xl bg-page border border-rule px-4 py-3 text-xs sm:text-sm">
+                <span class="font-mono text-[10px] uppercase tracking-wider text-sepia block mb-1">Try it</span>
+                <span class="leading-relaxed">${escapeHtml(mod.tryIt)}</span>
+              </div>
+            ` : ""}
+
+            ${showOutcome ? `
+              <div class="mt-4 rounded-xl bg-page border border-sage p-4">
+                <label class="flex items-start gap-3 cursor-pointer">
+                  <input type="checkbox" class="study-check mt-0.5" data-check-id="${outId}" ${outCovered ? "checked" : ""} />
+                  <span class="text-xs sm:text-sm leading-relaxed ${outCovered ? 'line-through text-sepia' : ''}">
+                    <strong class="font-mono text-[10px] uppercase tracking-wider text-sage mr-1.5">Outcome</strong>
+                    ${escapeHtml(mod.outcome)}
+                  </span>
+                </label>
+              </div>
+            ` : ""}
+          </section>
+        `;
+      }).join("");
+
+      pane.innerHTML = `
+        <div class="pb-7 mb-8 border-b border-rule">
+          <div class="flex flex-wrap items-center gap-2 text-xs font-mono text-sepia mb-2.5">
+            <span class="px-2 py-0.5 rounded-md bg-linen border border-rule">${lvl.code}</span>
+            <span>·</span>
+            <span>${escapeHtml(lvl.phase)}</span>
+            <span>·</span>
+            <a href="https://ai-engineer-roadmap-2026.vercel.app/level/${lvl.level}/" target="_blank" rel="noopener noreferrer" class="underline decoration-rule hover:text-sage">
+              Source ↗
+            </a>
+          </div>
+
+          <h2 class="font-serif text-3xl sm:text-4xl font-medium tracking-tight mb-3">${escapeHtml(lvl.title)}</h2>
+          <p class="text-sm sm:text-base text-sepia leading-relaxed mb-5">${escapeHtml(lvl.summary)}</p>
+
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-4">
+            <div class="rounded-xl bg-linen border border-rule p-3">
+              <div class="text-[10px] font-mono uppercase text-sepia">Interview</div>
+              <div class="font-serif text-lg font-medium">${escapeHtml(lvl.interviewWeight)}</div>
+            </div>
+            <div class="rounded-xl bg-linen border border-rule p-3">
+              <div class="text-[10px] font-mono uppercase text-sepia">On-the-job</div>
+              <div class="font-serif text-lg font-medium">${escapeHtml(lvl.onTheJobWeight)}</div>
+            </div>
+            <div class="rounded-xl bg-linen border border-rule p-3">
+              <div class="text-[10px] font-mono uppercase text-sepia">Modules</div>
+              <div class="font-serif text-lg font-medium">${lvl.modules.length}</div>
+            </div>
+            <div class="rounded-xl bg-linen border border-rule p-3">
+              <div class="text-[10px] font-mono uppercase text-sepia">Level Progress</div>
+              <div class="font-serif text-lg font-medium">${levelDone}/${levelIds.length} (${levelPct}%)</div>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-x-6 gap-y-1.5 text-xs font-mono text-sepia">
+            <span>This level: <strong class="text-ink">${escapeHtml(lvl.sessionsLabel)}</strong></span>
+            <span>Cumulative: <strong class="text-ink">${escapeHtml(lvl.cumulativeLabel)}</strong></span>
+            <span>Assumes: <strong class="text-ink">${escapeHtml(lvl.assumes)}</strong></span>
+          </div>
+        </div>
+
+        <div class="space-y-7">
+          ${modulesHtml || `<div class="rounded-xl border border-rule p-8 text-center text-sm text-sepia">No topics match your current filter or search.</div>`}
+        </div>
+
+        <section class="mt-9 pt-6 border-t border-rule">
+          <h3 class="font-serif text-xl font-medium mb-3">Learn this on CampusX</h3>
+          <div class="flex flex-wrap gap-2">
+            ${lvl.courses.map(c => `<span class="px-3 py-1.5 rounded-lg bg-linen border border-rule text-xs">${escapeHtml(c)}</span>`).join("")}
+          </div>
+        </section>
+      `;
+
+      bindPaneEvents(lvl);
+    }
+
+    function bindPaneEvents(lvl) {
+      document.querySelectorAll("[data-check-id]").forEach(input => {
+        input.addEventListener("change", (e) => {
+          const id = e.target.getAttribute("data-check-id");
+          state.checked[id] = e.target.checked;
+          saveState();
+          renderAll();
+        });
+      });
+
+      document.querySelectorAll("[data-module-check]").forEach(input => {
+        input.addEventListener("change", (e) => {
+          const code = e.target.getAttribute("data-module-check");
+          const mod = lvl.modules.find(m => m.code === code);
+          if (!mod) return;
+          const val = e.target.checked;
+          getModuleItemIds(mod).forEach(id => { state.checked[id] = val; });
+          saveState();
+          renderAll();
+        });
+      });
+
+      document.querySelectorAll("[data-note-toggle]").forEach(btn => {
+        btn.addEventListener("click", (e) => {
+          const id = e.currentTarget.getAttribute("data-note-toggle");
+          state.openNotes[id] = !state.openNotes[id];
+          saveState();
+          renderReadingPane();
+          const ta = document.querySelector(`[data-note-input="${id}"]`);
+          if (ta) ta.focus();
+        });
+      });
+
+      document.querySelectorAll("[data-note-input]").forEach(ta => {
+        ta.addEventListener("input", (e) => {
+          const id = e.target.getAttribute("data-note-input");
+          state.notes[id] = e.target.value;
+          saveState();
+        });
+      });
+    }
+
+    function syncNavButtons() {
+      const idx = state.activeLevel;
+      const atStart = idx <= 0;
+      const atEnd = idx >= ROADMAP_DATA.length - 1;
+      ["prevLevelTopBtn", "prevLevelBottomBtn"].forEach(id => { document.getElementById(id).disabled = atStart; });
+      ["nextLevelTopBtn", "nextLevelBottomBtn"].forEach(id => { document.getElementById(id).disabled = atEnd; });
+      document.getElementById("levelFooterCounter").textContent = `Level ${idx} of ${ROADMAP_DATA.length - 1}`;
+
+      document.querySelectorAll(".filter-btn").forEach(btn => {
+        const active = btn.getAttribute("data-filter") === state.filter;
+        btn.className = active
+          ? "filter-btn px-2.5 py-1 rounded-md font-medium transition bg-page text-ink shadow-xs"
+          : "filter-btn px-2.5 py-1 rounded-md font-medium transition text-sepia hover:text-ink";
+      });
+    }
+
+    function setSidebarOpen(open) {
+      const sidebar = document.getElementById("chapterSidebar");
+      const backdrop = document.getElementById("sidebarBackdrop");
+      sidebar.classList.toggle("-translate-x-full", !open);
+      backdrop.classList.toggle("hidden", !open);
+    }
+
+    function goToLevel(delta) {
+      const next = state.activeLevel + delta;
+      if (next < 0 || next >= ROADMAP_DATA.length) return;
+      state.activeLevel = next;
+      saveState();
+      renderAll();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function applyTheme() {
+      const html = document.documentElement;
+      const label = document.getElementById("nightPaperLabel");
+      if (state.nightPaper) {
+        html.classList.add("night-paper", "dark");
+        if (label) label.textContent = "Light Mode";
+      } else {
+        html.classList.remove("night-paper", "dark");
+        if (label) label.textContent = "Dark Mode";
+      }
+    }
+
+    function renderAll() {
+      applyTheme();
+      updateOverallProgress();
+      renderChapterSidebar();
+      renderReadingPane();
+      syncNavButtons();
+    }
+
+    // Bind global controls
+    document.getElementById("nightPaperBtn").addEventListener("click", () => {
+      state.nightPaper = !state.nightPaper;
+      saveState();
+      applyTheme();
+    });
+
+    document.getElementById("toggleIndexBtn").addEventListener("click", () => {
+      const sidebar = document.getElementById("chapterSidebar");
+      if (window.innerWidth < 1024) {
+        setSidebarOpen(sidebar.classList.contains("-translate-x-full"));
+      } else {
+        sidebar.classList.toggle("lg:hidden");
+      }
+    });
+    document.getElementById("sidebarBackdrop").addEventListener("click", () => setSidebarOpen(false));
+
+    document.getElementById("prevLevelTopBtn").addEventListener("click", () => goToLevel(-1));
+    document.getElementById("prevLevelBottomBtn").addEventListener("click", () => goToLevel(-1));
+    document.getElementById("nextLevelTopBtn").addEventListener("click", () => goToLevel(1));
+    document.getElementById("nextLevelBottomBtn").addEventListener("click", () => goToLevel(1));
+
+    const searchInput = document.getElementById("searchInput");
+    searchInput.addEventListener("input", (e) => {
+      state.search = e.target.value;
+      saveState();
+      renderReadingPane();
+    });
+
+    document.querySelectorAll(".filter-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        state.filter = btn.getAttribute("data-filter");
+        saveState();
+        renderReadingPane();
+        syncNavButtons();
+      });
+    });
+
+    const backupBtn = document.getElementById("backupMenuBtn");
+    const backupDropdown = document.getElementById("backupMenuDropdown");
+    backupBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      backupDropdown.classList.toggle("hidden");
+    });
+    document.addEventListener("click", () => backupDropdown.classList.add("hidden"));
+
+    document.getElementById("exportJsonBtn").addEventListener("click", () => {
+      try {
+        const blob = new Blob([JSON.stringify({
+          source: "https://ai-engineer-roadmap-2026.vercel.app/",
+          exportedAt: new Date().toISOString(),
+          checked: state.checked,
+          notes: state.notes
+        }, null, 2)], { type: "application/json" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = "campusx-ai-roadmap-l0-l15-progress.json";
+        a.click();
+        URL.revokeObjectURL(url);
+        showBanner("Exported JSON backup.");
+      } catch (err) {
+        showBanner("Could not export JSON backup.");
+      }
+    });
+
+    document.getElementById("importJsonInput").addEventListener("change", (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const parsed = JSON.parse(String(reader.result || "{}"));
+          if (parsed.checked && typeof parsed.checked === "object") state.checked = parsed.checked;
+          if (parsed.notes && typeof parsed.notes === "object") state.notes = parsed.notes;
+          saveState();
+          renderAll();
+          showBanner("Imported JSON progress backup.");
+        } catch (err) {
+          showBanner("Invalid JSON backup file.");
+        }
+      };
+      reader.readAsText(file);
+      e.target.value = "";
+    });
+
+    document.getElementById("resetAllBtn").addEventListener("click", () => {
+      showBanner("Reset all checkboxes and notes across L0–L15?", true);
+    });
+
+    document.getElementById("confirmResetBtn").addEventListener("click", () => {
+      state.checked = {};
+      state.notes = {};
+      state.openNotes = {};
+      saveState();
+      renderAll();
+      hideBanner();
+      showBanner("All progress reset.");
+    });
+
+    document.getElementById("dismissBannerBtn").addEventListener("click", hideBanner);
+
+    // Boot
+    loadState();
+    searchInput.value = state.search;
+    renderAll();
+  </script>
+</body>
+</html>
