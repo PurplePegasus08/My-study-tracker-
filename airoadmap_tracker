@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Engineering Roadmap — Complete L0–L15 Study Book Tracker</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      color-scheme: light;
+      --paper-bg: #f4f5f7;
+      --page-bg: #ffffff;
+      --linen-bg: #eef0f3;
+      --rule-color: #d5dae2;
+      --ink-color: #16181d;
+      --sepia-color: #4b5260;
+      --sage-color: #2f6f54;
+      --sage-text: #265c45;
+      --terra-color: #a14b32;
+      --check-border: #68707d;
+      --check-mark: #ffffff;
+      --scroll-thumb: #b9c0cc;
+    }
+
+    html.night-paper {
+      color-scheme: dark;
+      --paper-bg: #0f1115;
+      --page-bg: #171a21;
+      --linen-bg: #1f232c;
+      --rule-color: #2e3440;
+      --ink-color: #f1f3f7;
+      --sepia-color: #a7b0c0;
+      --sage-color: #4ea37e;
+      --sage-text: #7cc9a7;
+      --terra-color: #e07a5f;
+      --check-border: #8a94a6;
+      --check-mark: #0f1115;
+      --scroll-thumb: #3c4352;
+    }
+
+    html,
+    body {
+      background-color: var(--paper-bg);
+      color: var(--ink-color);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      transition: background-color 180ms ease, color 180ms ease;
+    }
+
+    /* Calm study-book parchment & sepia night tokens */
+    .bg-parchment { background-color: var(--paper-bg); }
+    .bg-page      { background-color: var(--page-bg); }
+    .bg-linen     { background-color: var(--linen-bg); }
+    .border-rule  { border-color: var(--rule-color); }
+    .text-ink     { color: var(--ink-color); }
+    .text-sepia   { color: var(--sepia-color); }
+    .bg-sage      { background-color: var(--sage-color); }
+    .text-sage    { color: var(--sage-text); }
+    .border-sage  { border-color: var(--sage-color); }
+    .text-terracotta { color: var(--terra-color); }
+    .bg-terracotta { background-color: var(--terra-color); }
+    .border-terracotta { border-color: var(--terra-color); }
+
+    .hover\:bg-linen:hover { background-color: var(--linen-bg); filter: brightness(0.97); }
+    html.night-paper .hover\:bg-linen:hover { filter: brightness(1.12); }
+    .hover\:border-sage:hover,
+    .hover\:border-terracotta:hover { border-color: var(--sage-color); }
+
+    .study-check {
+      appearance: none;
+      -webkit-appearance: none;
+      width: 1.125rem;
+      height: 1.125rem;
+      min-width: 1.125rem;
+      border: 1.5px solid var(--check-border);
+      border-radius: 0.25rem;
+      background-color: transparent;
+      cursor: pointer;
+      display: inline-grid;
+      place-content: center;
+      transition: background-color 140ms ease, border-color 140ms ease;
+    }
+
+    .study-check:hover {
+      border-color: var(--sage-color);
+    }
+
+    .study-check:checked {
+      background-color: var(--sage-color);
+      border-color: var(--sage-color);
+    }
+
+    .study-check:checked::before {
+      content: "";
+      width: 0.65rem;
+      height: 0.65rem;
+      clip-path: polygon(14% 44%, 0 65%, 50% 100%, 100% 16%, 80% 0%, 43% 62%);
+      background-color: var(--check-mark);
+    }
+
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: var(--scroll-thumb);
+      border-radius: 9999px;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Top Study Header -->
+  <header class="sticky top-0 z-30 border-b border-rule bg-parchment/95 backdrop-blur-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+      <!-- Left: Index toggle + Title -->
+      <div class="flex items-center gap-3 min-w-0">
+        <button
+          id="toggleIndexBtn"
+          type="button"
+          class="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg border border-rule bg-page text-sm font-medium hover:border-sage transition"
+          aria-label="Toggle chapter index"
+        >
+          <span class="font-mono text-xs">≡</span>
+          <span class="hidden sm:inline">Chapters</span>
+        </button>
+        <div class="min-w-0">
+          <p class="text-[11px] font-mono uppercase tracking-wider text-sepia truncate">
+            AI Engineering Roadmap by CampusX · L0–L15
+          </p>
+          <h1 class="font-serif text-lg sm:text-xl font-medium leading-tight truncate">
+            Study Book Progress Tracker
+          </h1>
+        </div>
+      </div>
+
+      <!-- Center: Overall Progress Bar -->
+      <div class="flex items-center gap-3 order-3 w-full md:order-2 md:w-auto md:min-w-[260px]">
+        <div class="flex-1">
+          <div class="flex items-baseline justify-between text-xs mb-1">
+            <span class="text-sepia font-medium">Overall Covered</span>
+            <span id="overallProgressText" class="font-mono font-medium">0 / 0 (0%)</span>
+          </div>
+          <div class="h-2 w-full rounded-full bg-linen border border-rule/70 overflow-hidden">
+            <div id="overallProgressFill" class="h-full bg-sage rounded-full transition-all duration-300" style="width:0%"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: Backup menu -->
+      <div class="flex items-center gap-2 order-2 md:order-3">
+        <button
+          id="nightPaperBtn"
+          type="button"
+          class="px-3 py-1.5 rounded-lg border border-rule bg-page text-xs font-medium hover:border-sage transition"
+          aria-label="Toggle theme"
+        >
+          <span id="nightPaperLabel">Dark Mode</span>
+        </button>
+        <div class="relative">
+          <button
+            id="backupMenuBtn"
+            type="button"
+            class="px-3 py-1.5 rounded-lg border border-rule bg-page text-xs font-medium hover:border-sage transition"
+          >
+            Backup ▾
+          </button>
+          <div
+            id="backupMenuDropdown"
+            class="hidden absolute right-0 mt-1.5 w-48 rounded-xl border border-rule bg-page shadow-lg p-1.5 z-40 text-xs"
+          >
+            <button id="exportJsonBtn" type="button" class="w-full text-left px-3 py-2 rounded-lg hover:bg-linen transition">
+              Export JSON backup
+            </button>
+            <label class="block w-full text-left px-3 py-2 rounded-lg hover:bg-linen transition cursor-pointer">
+              Import JSON backup
+              <input id="importJsonInput" type="file" accept="application/json" class="hidden" />
+            </label>
+            <div class="my-1 border-t border-rule"></div>
+            <button id="resetAllBtn" type="button" class="w-full text-left px-3 py-2 rounded-lg text-terracotta hover:bg-linen transition">
+              Reset all progress…
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Inline status / confirm banner -->
+    <div id="statusBanner" class="hidden border-t border-rule bg-linen">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 py-2 flex items-center justify-between gap-4 text-xs">
+        <span id="statusBannerText"></span>
+        <div class="flex items-center gap-2 shrink-0">
+          <button id="confirmResetBtn" type="button" class="hidden px-2.5 py-1 rounded-md bg-terracotta text-page font-medium">
+            Confirm Reset
+          </button>
+          <button id="dismissBannerBtn" type="button" class="px-2 py-1 rounded-md text-sepia hover:text-ink">
+            Dismiss
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Study Book Layout -->
+  <div class="flex-1 max-w-7xl w-full mx-auto flex relative">
+    <div id="sidebarBackdrop" class="fixed inset-0 bg-parchment/70 z-30 hidden lg:hidden"></div>
+
+    <!-- Collapsible Left Chapter Index (L0-L15) -->
+    <aside
+      id="chapterSidebar"
+      class="fixed lg:sticky top-[61px] lg:top-[65px] left-0 z-30 h-[calc(100vh-61px)] lg:h-[calc(100vh-65px)] w-72 shrink-0 overflow-y-auto bg-linen border-r border-rule transition-transform duration-200 -translate-x-full lg:translate-x-0"
+    >
+      <div class="p-3.5">
+        <div class="flex items-center justify-between mb-2.5 px-1">
+          <h2 class="font-serif text-base font-medium">Chapters</h2>
+          <span class="font-mono text-[11px] text-sepia">L0–L15</span>
+        </div>
+        <nav id="chapterNavList" class="space-y-1 text-xs"></nav>
+      </div>
+    </aside>
+
+    <!-- Main Reading Pane -->
+    <main class="flex-1 min-w-0 px-4 sm:px-8 lg:px-10 py-6 sm:py-8">
+      <div class="max-w-4xl mx-auto">
+
+        <!-- Top Prev / Next + Search & Filter Bar -->
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-6">
+          <div class="flex items-center gap-2">
+            <button id="prevLevelTopBtn" type="button" class="px-3 py-1.5 rounded-lg border border-rule bg-page text-xs font-medium hover:border-sage disabled:opacity-40 transition">
+              ← Previous Level
+            </button>
+            <button id="nextLevelTopBtn" type="button" class="px-3 py-1.5 rounded-lg border border-rule bg-page text-xs font-medium hover:border-sage disabled:opacity-40 transition">
+              Next Level →
+            </button>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2 flex-1 sm:flex-initial justify-end">
+            <input
+              id="searchInput"
+              type="search"
+              placeholder="Search topics, modules, notes…"
+              class="w-full sm:w-56 px-3 py-1.5 rounded-lg border border-rule bg-page text-xs text-ink placeholder:text-sepia focus:outline-none focus:border-sage"
+            />
+            <div role="group" aria-label="Coverage filter" class="inline-flex rounded-lg border border-rule bg-linen p-0.5 text-xs">
+              <button data-filter="all" class="filter-btn px-2.5 py-1 rounded-md font-medium transition">All</button>
+              <button data-filter="uncovered" class="filter-btn px-2.5 py-1 rounded-md font-medium transition">Uncovered</button>
+              <button data-filter="covered" class="filter-btn px-2.5 py-1 rounded-md font-medium transition">Covered</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Raised Cream Book Page -->
+        <article id="levelReadingPane" class="rounded-2xl bg-page border border-rule p-5 sm:p-8 lg:p-10 shadow-sm"></article>
+
+        <!-- Bottom Prev / Next Level Navigation -->
+        <div class="flex items-center justify-between gap-3 mt-6">
+          <button id="prevLevelBottomBtn" type="button" class="px-4 py-2 rounded-xl border border-rule bg-page text-xs sm:text-sm font-medium hover:border-sage disabled:opacity-40 transition">
+            ← Previous Level
+          </button>
+          <span id="levelFooterCounter" class="font-mono text-xs text-sepia"></span>
+          <button id="nextLevelBottomBtn" type="button" class="px-4 py-2 rounded-xl border border-rule bg-page text-xs sm:text-sm font-medium hover:border-sage disabled:opacity-40 transition">
+            Next Level →
+          </button>
+        </div>
+
+      </div>
+    </main>
+  </div>
+
+  <script>
+    /**
+     * Complete AI Engineering Roadmap by CampusX (L0 through L15)
+     * Extracted from https://ai-engineer-roadmap-2026.vercel.app/level/0/ .. /level/15/
+     */
+    const ROADMAP_DATA = [
+      {
+        level: 0,
+        code: "L0",
+        title: "Software Engineering Fundamentals",
+        phase: "Phase 1 · Foundations",
+        summary: "Become comfortable building, debugging, and deploying real software before adding LLMs. This is the engineering foundation for everything that follows.",
+        interviewWeight: "9/10",
+        onTheJobWeight: "10/10",
+        sessionsLabel: "22 of 286 sessions (8%)",
+        cumulativeLabel: "22 of 286 sessions (8%)",
+        assumes: "Nothing — this is the start",
+        courses: [
+          "Python On CampusX One",
+          "Git & GitHub On CampusX One",
+          "SQL On CampusX One",
+          "Docker On CampusX One",
+          "Advanced FastAPI On CampusX One",
+          "Flask On CampusX One",
+          "Agentic Coding using Claude Code YouTube playlist"
+        ],
+        modules: [
+          {
+            code: "M0.1",
+            num: "01",
+            title: "Python for AI Engineering",
+            sessions: 4,
+            topics: [
+              { title: "Clean, idiomatic Python", desc: "Write clean, idiomatic Python using functions, classes, modules, comprehensions, exceptions, and common standard-library utilities." },
+              { title: "Core data structures", desc: "Reason confidently about core data structures: lists, tuples, sets, dictionaries, iterators, generators, and when to use each." },
+              { title: "Type hints & typed models", desc: "Use type hints, dataclass/Pydantic-style models, and static analysis to make interfaces explicit and catch mistakes earlier." },
+              { title: "Mutability, scope & failure modes", desc: "Understand mutability, references, scope, exceptions, context managers, and common Python failure modes." },
+              { title: "Files, paths, env vars & serialization", desc: "Work with files, paths, environment variables, JSON, CSV, and basic serialization." },
+              { title: "Sync vs async execution", desc: "Understand synchronous vs asynchronous execution; use async / await to perform concurrent network/API calls without blocking." },
+              { title: "Environments & dependencies with uv", desc: "Manage virtual environments and dependencies with uv; understand pyproject.toml, dependency locking, and reproducible environments." },
+              { title: "Modules & packages", desc: "Structure larger programs into modules and packages instead of writing everything in one script." },
+              { title: "Unit tests and debugging", desc: "Write basic unit tests with pytest and learn to debug using stack traces, logs, and breakpoints." }
+            ],
+            outcome: "Build a small multi-file Python application that is typed, tested, dependency-managed, and capable of making concurrent external API calls."
+          },
+          {
+            code: "M0.2",
+            num: "02",
+            title: "The Web: HTTP, REST & JSON",
+            sessions: 3,
+            topics: [
+              { title: "The HTTP request/response cycle", desc: "Understand the full HTTP request/response cycle: URL, method, headers, body, server processing, response, and status code." },
+              { title: "Methods & idempotency", desc: "Work with common methods such as GET, POST, PUT/PATCH, and DELETE, and understand idempotency at a practical level." },
+              { title: "Status codes", desc: "Understand important status-code families and common codes such as 200, 201, 400, 401, 403, 404, 409, 429, and 500." },
+              { title: "Headers, params, bodies & cookies", desc: "Understand headers, query parameters, path parameters, request bodies, content types, and cookies at a practical level." },
+              { title: "Working with JSON", desc: "Produce, parse, validate, and manipulate JSON confidently." },
+              { title: "RESTful resource design", desc: "Understand RESTful resource design and design clean endpoints for a simple application." },
+              { title: "Authentication basics", desc: "Understand authentication basics: API keys, bearer tokens, authorization headers, and why secrets should not be embedded in URLs or client code." },
+              { title: "Inspecting APIs with curl & Postman", desc: "Use tools such as curl, Postman/Bruno, or Python HTTP clients to inspect and debug APIs." }
+            ],
+            outcome: "Read unfamiliar API documentation, construct requests manually, interpret responses, and design a sensible REST API."
+          },
+          {
+            code: "M0.3",
+            num: "03",
+            title: "Building APIs with FastAPI",
+            sessions: 3,
+            topics: [
+              { title: "Routes, parameters & response models", desc: "Build a FastAPI application with routes, path/query parameters, request bodies, and response models." },
+              { title: "Validation with Pydantic", desc: "Use Pydantic models for validation, serialization, typed inputs, and typed outputs." },
+              { title: "Dependency injection", desc: "Understand dependency injection at a practical level for reusable application dependencies." },
+              { title: "Status codes & error responses", desc: "Return appropriate HTTP status codes and design consistent error responses." },
+              { title: "Clean exception handling", desc: "Handle exceptions cleanly instead of leaking raw stack traces to clients." },
+              { title: "Generated OpenAPI docs", desc: "Use FastAPI's automatically generated OpenAPI/Swagger documentation and understand how API schemas are derived." },
+              { title: "Sync vs async endpoints", desc: "Write synchronous and asynchronous endpoints and understand when each is appropriate." },
+              { title: "Calling external services without blocking", desc: "Call external HTTP services from async endpoints without blocking the server." },
+              { title: "Startup, config & middleware", desc: "Understand application startup/shutdown, configuration through environment variables, and basic middleware concepts." },
+              { title: "Testing endpoints", desc: "Test endpoints using pytest and FastAPI's test client." }
+            ],
+            outcome: "Build a documented, validated, testable API that communicates with at least one external service."
+          },
+          {
+            code: "M0.4",
+            num: "04",
+            title: "Data & Persistence Basics",
+            sessions: 2,
+            topics: [
+              { title: "Relational data modeling", desc: "Understand relational data modeling: tables, rows, columns, primary keys, foreign keys, relationships, and basic normalization." },
+              { title: "SQL with PostgreSQL", desc: "Use PostgreSQL and write SQL for SELECT, INSERT, UPDATE, DELETE, filtering, sorting, grouping, joins, and basic aggregations." },
+              { title: "Indexes & query performance", desc: "Understand indexes conceptually and why query design affects performance." },
+              { title: "Connecting a database to the app", desc: "Connect PostgreSQL to a Python/FastAPI application using a database driver or ORM." },
+              { title: "Credentials outside source code", desc: "Keep database credentials outside source code and manage configuration through environment variables." }
+            ],
+            outcome: "Build an API whose data survives application restarts and supports real CRUD operations backed by PostgreSQL."
+          },
+          {
+            code: "M0.5",
+            num: "05",
+            title: "Git & Collaboration",
+            sessions: 2,
+            topics: [
+              { title: "Repos, commits, branches & remotes", desc: "Understand repositories, commits, branches, remotes, diffs, and the staging area." },
+              { title: "The branch → PR → merge workflow", desc: "Follow a practical workflow: branch → make changes → commit → push → pull request → review → merge." },
+              { title: "Commit messages & history", desc: "Write useful commit messages and inspect history using Git tools." },
+              { title: "Resolving merge conflicts", desc: "Resolve merge conflicts confidently rather than avoiding them." },
+              { title: "Keeping secrets out with .gitignore", desc: "Understand .gitignore and prevent secrets, virtual environments, generated files,
